@@ -9,16 +9,12 @@
     :root {
       --bg: #0f0d1a;
       --card: #1a182b;
-      --card-hover: #232038;
       --border: #2e2a4a;
       --text: #ffffff;
       --muted: #9a96b5;
-      --gold: #f5b92a;
       --gold-grad: linear-gradient(135deg, #ffd14d, #f5a623);
-      --purple: #8b5cf6;
       --purple-grad: linear-gradient(135deg, #a855f7, #7c3aed);
       --green: #22c55e;
-      --red: #ef4444;
     }
 
     * {
@@ -32,11 +28,10 @@
     body {
       background: var(--bg);
       color: var(--text);
-      padding-bottom: 145px;
+      padding-bottom: 155px;
       min-height: 100vh;
     }
 
-    /* Header */
     .header {
       display: flex;
       align-items: center;
@@ -50,486 +45,151 @@
       border-bottom: 1px solid rgba(255,255,255,0.05);
     }
 
-    .header-left {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
-
-    .menu-btn {
-      background: transparent;
-      border: none;
-      color: #fff;
-      font-size: 24px;
-      cursor: pointer;
-      padding: 4px;
-    }
-
+    .header-left, .header-right { display: flex; align-items: center; gap: 10px; }
+    .menu-btn { background: transparent; border: none; color: #fff; font-size: 24px; cursor: pointer; padding: 4px; }
     .logo-box {
-      width: 38px;
-      height: 38px;
-      border-radius: 12px;
-      background: var(--purple-grad);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 20px;
-      box-shadow: 0 4px 14px rgba(139, 92, 246, 0.45);
+      width: 38px; height: 38px; border-radius: 12px;
+      background: var(--purple-grad); display: flex; align-items: center; justify-content: center;
+      font-size: 20px; box-shadow: 0 4px 14px rgba(139, 92, 246, 0.45);
     }
-
-    .header-right {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
     .balance-pill {
-      background: var(--card);
-      border: 1px solid var(--border);
-      padding: 7px 14px;
-      border-radius: 999px;
-      font-size: 14px;
-      font-weight: 600;
-      cursor: pointer;
+      background: var(--card); border: 1px solid var(--border);
+      padding: 7px 14px; border-radius: 999px; font-size: 14px; font-weight: 600; cursor: pointer;
     }
-
     .avatar {
-      width: 36px;
-      height: 36px;
-      border-radius: 50%;
-      background: #2e2a4a;
-      border: 2px solid var(--purple);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-weight: 700;
-      font-size: 14px;
+      width: 36px; height: 36px; border-radius: 50%; background: #2e2a4a;
+      border: 2px solid #8b5cf6; display: flex; align-items: center; justify-content: center;
+      font-weight: 700; font-size: 14px;
     }
 
-    .container {
-      padding: 14px 16px;
-      max-width: 520px;
-      margin: 0 auto;
-    }
-
-    /* Subheader */
-    .subhead {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      margin-bottom: 14px;
-    }
-
+    .container { padding: 14px 16px; max-width: 520px; margin: 0 auto; }
+    .subhead { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; }
     .back-pill {
-      background: var(--card);
-      border: 1px solid var(--border);
-      color: #fff;
-      padding: 7px 12px;
-      border-radius: 999px;
-      font-size: 13px;
-      font-weight: 600;
-      cursor: pointer;
+      background: var(--card); border: 1px solid var(--border); color: #fff;
+      padding: 7px 12px; border-radius: 999px; font-size: 13px; font-weight: 600; cursor: pointer;
     }
+    .subhead h2 { font-size: 16px; font-weight: 700; }
 
-    .subhead h2 {
-      font-size: 16px;
-      font-weight: 700;
-    }
-
-    /* Hero Banner */
     .hero {
       background: linear-gradient(135deg, #27324a 0%, #1a182b 100%);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 18px;
-      margin-bottom: 14px;
-      position: relative;
-      overflow: hidden;
+      border: 1px solid var(--border); border-radius: 18px; padding: 18px; margin-bottom: 14px;
     }
-
     .badge-auto {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      background: rgba(34, 197, 94, 0.16);
-      color: #4ade80;
-      font-size: 11px;
-      font-weight: 700;
-      padding: 4px 10px;
-      border-radius: 999px;
-      margin-bottom: 10px;
+      display: inline-flex; align-items: center; gap: 6px;
+      background: rgba(34, 197, 94, 0.16); color: #4ade80;
+      font-size: 11px; font-weight: 700; padding: 4px 10px; border-radius: 999px; margin-bottom: 10px;
     }
+    .badge-auto::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: #4ade80; }
+    .hero h1 { font-size: 22px; font-weight: 800; margin-bottom: 4px; }
+    .hero p { font-size: 13px; color: #cbd5e1; }
 
-    .badge-auto::before {
-      content: "";
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      background: #4ade80;
-    }
-
-    .hero h1 {
-      font-size: 22px;
-      font-weight: 800;
-      margin-bottom: 4px;
-    }
-
-    .hero p {
-      font-size: 13px;
-      color: #cbd5e1;
-    }
-
-    /* Tabs */
     .tabs {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 5px;
-      margin-bottom: 14px;
+      display: grid; grid-template-columns: 1fr 1fr; gap: 8px;
+      background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 5px; margin-bottom: 14px;
     }
-
     .tab-btn {
-      background: transparent;
-      border: none;
-      color: var(--muted);
-      padding: 10px;
-      border-radius: 10px;
-      font-size: 13px;
-      font-weight: 700;
-      cursor: pointer;
-      transition: 0.2s;
+      background: transparent; border: none; color: var(--muted); padding: 10px;
+      border-radius: 10px; font-size: 13px; font-weight: 700; cursor: pointer;
     }
-
     .tab-btn.active {
       background: linear-gradient(135deg, rgba(245, 185, 42, 0.25), rgba(139, 92, 246, 0.22));
-      color: #fff;
-      border: 1px solid rgba(245, 185, 42, 0.5);
+      color: #fff; border: 1px solid rgba(245, 185, 42, 0.5);
     }
 
-    /* Grid cards */
-    .grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-    }
-
+    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
     .card {
-      background: var(--card);
-      border: 1.5px solid var(--border);
-      border-radius: 16px;
-      padding: 14px;
-      position: relative;
-      cursor: pointer;
-      transition: 0.15s;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
+      background: var(--card); border: 1.5px solid var(--border); border-radius: 16px; padding: 14px;
+      position: relative; cursor: pointer; display: flex; flex-direction: column; justify-content: space-between;
     }
-
-    .card.full-width {
-      grid-column: span 2;
-      background: linear-gradient(135deg, #27223a 0%, #1a182b 100%);
-    }
-
-    .card.selected {
-      border-color: var(--green);
-      background: rgba(34, 197, 94, 0.08);
-      box-shadow: 0 0 0 1px rgba(34, 197, 94, 0.35);
-    }
-
+    .card.full-width { grid-column: span 2; background: linear-gradient(135deg, #27223a 0%, #1a182b 100%); }
+    .card.selected { border-color: var(--green); background: rgba(34, 197, 94, 0.08); }
     .card-check {
-      position: absolute;
-      top: 10px;
-      left: 10px;
-      width: 20px;
-      height: 20px;
-      border-radius: 50%;
-      background: var(--green);
-      color: #0b1410;
-      font-size: 12px;
-      font-weight: 900;
-      display: none;
-      align-items: center;
-      justify-content: center;
+      position: absolute; top: 10px; left: 10px; width: 20px; height: 20px; border-radius: 50%;
+      background: var(--green); color: #0b1410; font-size: 12px; font-weight: 900;
+      display: none; align-items: center; justify-content: center;
     }
-
-    .card.selected .card-check {
-      display: flex;
-    }
-
+    .card.selected .card-check { display: flex; }
     .tag {
-      position: absolute;
-      top: 10px;
-      right: 10px;
-      font-size: 10px;
-      font-weight: 700;
-      padding: 3px 8px;
-      border-radius: 999px;
-      background: rgba(56, 189, 248, 0.16);
-      color: #7dd3fc;
+      position: absolute; top: 10px; right: 10px; font-size: 10px; font-weight: 700;
+      padding: 3px 8px; border-radius: 999px; background: rgba(56, 189, 248, 0.16); color: #7dd3fc;
     }
+    .tag.popular { background: rgba(16, 185, 129, 0.18); color: #6ee7b7; }
+    .card-icon { font-size: 30px; text-align: center; margin: 14px 0 10px; }
+    .card-title { font-size: 16px; font-weight: 800; margin-bottom: 3px; }
+    .card-price { font-size: 13px; color: var(--muted); font-weight: 600; }
 
-    .tag.popular {
-      background: rgba(16, 185, 129, 0.18);
-      color: #6ee7b7;
+    .box {
+      background: var(--card); border: 1px solid var(--border); border-radius: 18px; padding: 16px; margin-bottom: 14px;
     }
-
-    .card-icon {
-      font-size: 30px;
-      text-align: center;
-      margin: 14px 0 10px;
-    }
-
-    .card-title {
-      font-size: 16px;
-      font-weight: 800;
-      margin-bottom: 3px;
-    }
-
-    .card-price {
-      font-size: 13px;
-      color: var(--muted);
-      font-weight: 600;
-    }
-
-    /* Deposit Page */
-    .deposit-box {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 16px;
-      margin-bottom: 14px;
-    }
-
-    .deposit-label {
-      font-size: 13px;
-      color: var(--muted);
-      margin-bottom: 10px;
-      display: block;
-    }
-
     .amount-input-wrap {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      background: #121020;
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 12px 14px;
-      margin-bottom: 12px;
+      display: flex; align-items: center; justify-content: space-between;
+      background: #121020; border: 1px solid var(--border); border-radius: 12px; padding: 12px 14px; margin: 10px 0 12px;
     }
-
-    .amount-input-wrap input {
-      background: transparent;
-      border: none;
-      color: #fff;
-      font-size: 22px;
-      font-weight: 800;
-      width: 100%;
-      outline: none;
-    }
-
-    .amount-input-wrap span {
-      color: var(--muted);
-      font-size: 14px;
-      font-weight: 600;
-      margin-left: 8px;
-    }
-
-    .preset-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-      margin-bottom: 14px;
-    }
-
+    .amount-input-wrap input { background: transparent; border: none; color: #fff; font-size: 22px; font-weight: 800; width: 100%; outline: none; }
+    .preset-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 14px; }
     .preset-btn {
-      background: #121020;
-      border: 1px solid var(--border);
-      color: #fff;
-      padding: 10px 6px;
-      border-radius: 10px;
-      font-size: 13px;
-      font-weight: 700;
-      cursor: pointer;
+      background: #121020; border: 1px solid var(--border); color: #fff;
+      padding: 10px 6px; border-radius: 10px; font-size: 13px; font-weight: 700; cursor: pointer;
     }
-
-    .preset-btn:active {
-      border-color: var(--purple);
-    }
-
     .btn-purple {
-      width: 100%;
-      background: var(--purple-grad);
-      color: #fff;
-      border: none;
-      border-radius: 12px;
-      padding: 14px;
-      font-size: 15px;
-      font-weight: 700;
-      cursor: pointer;
+      width: 100%; background: var(--purple-grad); color: #fff; border: none;
+      border-radius: 12px; padding: 14px; font-size: 15px; font-weight: 700; cursor: pointer;
     }
-
-    .deposit-note {
-      margin-top: 12px;
-      font-size: 12px;
-      color: var(--muted);
-      line-height: 1.5;
-    }
-
     .btn-outline {
-      width: 100%;
-      margin-top: 12px;
-      background: #151829;
-      border: 1px solid var(--border);
-      color: #fff;
-      padding: 12px;
-      border-radius: 12px;
-      font-size: 13px;
-      font-weight: 600;
-      cursor: pointer;
+      width: 100%; margin-top: 10px; background: #151829; border: 1px solid var(--border);
+      color: #fff; padding: 12px; border-radius: 12px; font-size: 13px; font-weight: 600; cursor: pointer;
     }
 
-    /* Drawer */
-    .drawer-overlay {
-      position: fixed;
-      inset: 0;
-      background: rgba(0, 0, 0, 0.65);
-      z-index: 90;
-      display: none;
+    .card-box {
+      background: #121020; border: 1px solid #3c3663; border-radius: 14px; padding: 14px; margin-top: 12px;
+    }
+    .card-num { font-size: 18px; font-weight: 800; letter-spacing: 1px; margin: 6px 0; }
+
+    .history-item {
+      background: #121020; border: 1px solid var(--border); border-radius: 12px;
+      padding: 11px 12px; margin-bottom: 8px; font-size: 13px;
     }
 
+    .drawer-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.65); z-index: 90; display: none; }
     .drawer {
-      position: fixed;
-      top: 0;
-      left: -300px;
-      width: 280px;
-      height: 100%;
-      background: #141222;
-      border-right: 1px solid var(--border);
-      z-index: 100;
-      padding: 18px 14px;
-      transition: left 0.25s ease;
-      overflow-y: auto;
+      position: fixed; top: 0; left: -300px; width: 280px; height: 100%;
+      background: #141222; border-right: 1px solid var(--border); z-index: 100;
+      padding: 18px 14px; transition: left 0.25s ease; overflow-y: auto;
     }
-
-    .drawer.open {
-      left: 0;
-    }
-
-    .drawer-overlay.open {
-      display: block;
-    }
-
-    .drawer-head {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      margin-bottom: 18px;
-      padding-bottom: 14px;
-      border-bottom: 1px solid var(--border);
-    }
-
+    .drawer.open { left: 0; }
+    .drawer-overlay.open { display: block; }
+    .drawer-head { display: flex; align-items: center; gap: 12px; margin-bottom: 18px; padding-bottom: 14px; border-bottom: 1px solid var(--border); }
     .drawer-item {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 13px 14px;
-      margin-bottom: 10px;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
+      background: var(--card); border: 1px solid var(--border); border-radius: 14px;
+      padding: 13px 14px; margin-bottom: 10px; cursor: pointer; display: flex; align-items: center; justify-content: space-between;
     }
 
-    .drawer-item-left {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
-
-    .drawer-item-title {
-      font-size: 14px;
-      font-weight: 700;
-    }
-
-    .drawer-item-sub {
-      font-size: 12px;
-      color: var(--muted);
-      margin-top: 2px;
-    }
-
-    /* Bottom Sticky Bar */
     .bottom-bar {
-      position: fixed;
-      bottom: 0;
-      left: 0;
-      right: 0;
-      background: rgba(20, 18, 34, 0.96);
-      backdrop-filter: blur(12px);
-      border-top: 1px solid var(--border);
-      padding: 12px 16px 16px;
-      z-index: 60;
+      position: fixed; bottom: 0; left: 0; right: 0;
+      background: rgba(20, 18, 34, 0.96); backdrop-filter: blur(12px);
+      border-top: 1px solid var(--border); padding: 12px 16px 16px; z-index: 60;
     }
-
-    .bottom-inner {
-      max-width: 520px;
-      margin: 0 auto;
-    }
-
+    .bottom-inner { max-width: 520px; margin: 0 auto; }
     .id-input {
-      width: 100%;
-      background: #0f0d1a;
-      border: 1px solid var(--border);
-      color: #fff;
-      padding: 11px 12px;
-      border-radius: 12px;
-      font-size: 14px;
-      font-weight: 600;
-      outline: none;
-      margin-bottom: 8px;
+      width: 100%; background: #0f0d1a; border: 1px solid var(--border); color: #fff;
+      padding: 11px 12px; border-radius: 12px; font-size: 14px; font-weight: 600; outline: none; margin-bottom: 8px;
     }
-
-    .id-input::placeholder {
-      color: #6b6787;
-    }
-
-    .bottom-meta {
-      display: flex;
-      justify-content: space-between;
-      font-size: 12px;
-      margin-bottom: 9px;
-      color: var(--muted);
-    }
-
-    .missing {
-      color: #f87171;
-      font-weight: 600;
-    }
-
+    .bottom-meta { display: flex; justify-content: space-between; font-size: 12px; margin-bottom: 9px; color: var(--muted); }
     .btn-gold {
-      width: 100%;
-      background: var(--gold-grad);
-      color: #1a1405;
-      border: none;
-      border-radius: 12px;
-      padding: 13px;
-      font-size: 15px;
-      font-weight: 800;
-      cursor: pointer;
+      width: 100%; background: var(--gold-grad); color: #1a1405; border: none;
+      border-radius: 12px; padding: 13px; font-size: 15px; font-weight: 800; cursor: pointer;
     }
-
-    .hidden {
-      display: none !important;
+    .toast {
+      position: fixed; top: 68px; left: 50%; transform: translateX(-50%);
+      background: #22c55e; color: #07120b; font-weight: 700; font-size: 13px;
+      padding: 9px 16px; border-radius: 999px; z-index: 200; display: none;
     }
+    .hidden { display: none !important; }
   </style>
 </head>
 <body>
+  <div class="toast" id="toast"></div>
 
-  <!-- Header -->
   <header class="header">
     <div class="header-left">
       <button class="menu-btn" onclick="toggleDrawer(true)">☰</button>
@@ -537,11 +197,10 @@
     </div>
     <div class="header-right">
       <div class="balance-pill" id="headerBalance" onclick="openView('deposit')">0 so'm</div>
-      <div class="avatar" id="userAvatar">K</div>
+      <div class="avatar" id="userAvatar">Y</div>
     </div>
   </header>
 
-  <!-- Drawer Menu -->
   <div class="drawer-overlay" id="drawerOverlay" onclick="toggleDrawer(false)"></div>
   <aside class="drawer" id="drawer">
     <div class="drawer-head">
@@ -551,100 +210,54 @@
         <div style="font-size:18px; font-weight:800;">UC STORE</div>
       </div>
     </div>
-
-    <div class="drawer-item" onclick="showOrders()">
-      <div class="drawer-item-left">
-        <span style="font-size:20px;">🪂</span>
-        <div>
-          <div class="drawer-item-title">Buyurtmalarim</div>
-          <div class="drawer-item-sub">Oxirgi buyurtmalar holati</div>
-        </div>
-      </div>
+    <div class="drawer-item" onclick="toggleDrawer(false); openView('orders')">
+      <div><div style="font-weight:700;">🪂 Buyurtmalarim</div><div style="font-size:12px; color:var(--muted);">Oxirgi buyurtmalar holati</div></div>
       <span>›</span>
     </div>
-
     <div class="drawer-item" onclick="toggleDrawer(false); openView('deposit')">
-      <div class="drawer-item-left">
-        <span style="font-size:20px;">💳</span>
-        <div>
-          <div class="drawer-item-title">Hisobni to'ldirish</div>
-          <div class="drawer-item-sub">Admin orqali</div>
-        </div>
-      </div>
+      <div><div style="font-weight:700;">💳 Hisobni to'ldirish</div><div style="font-size:12px; color:var(--muted);">Karta orqali / Admin</div></div>
       <span>›</span>
     </div>
-
     <div class="drawer-item" onclick="contactAdmin()">
-      <div class="drawer-item-left">
-        <span style="font-size:20px;">💬</span>
-        <div>
-          <div class="drawer-item-title">Yordam 24/7</div>
-          <div class="drawer-item-sub">Admin bilan bog'lanish</div>
-        </div>
-      </div>
+      <div><div style="font-weight:700;">💬 Yordam 24/7</div><div style="font-size:12px; color:var(--muted);">@xonmillioner</div></div>
       <span>›</span>
     </div>
-
     <div class="drawer-item" onclick="refreshApp()">
-      <div class="drawer-item-left">
-        <span style="font-size:20px;">🔄</span>
-        <div>
-          <div class="drawer-item-title">Yangilash</div>
-          <div class="drawer-item-sub">Balans va narxlarni yangilash</div>
-        </div>
-      </div>
-    </div>
-
-    <div class="drawer-item" style="cursor:default;">
-      <div class="drawer-item-left">
-        <span style="font-size:20px;">⚡</span>
-        <div>
-          <div class="drawer-item-title">Tezkor yetkazish</div>
-          <div class="drawer-item-sub">Odatda 1–15 daqiqa. Tushmasa, pul qaytadi</div>
-        </div>
-      </div>
+      <div><div style="font-weight:700;">🔄 Yangilash</div><div style="font-size:12px; color:var(--muted);">Balans va narxlarni yangilash</div></div>
     </div>
   </aside>
 
-  <!-- MAIN SHOP VIEW -->
+  <!-- SHOP -->
   <main class="container" id="shopView">
     <div class="subhead">
       <button class="back-pill" onclick="tgClose()">‹ Orqaga</button>
       <h2>UC paketini tanlang</h2>
     </div>
-
     <div class="hero">
       <div class="badge-auto">AVTOMATIK</div>
       <h1>PUBG Mobile UC</h1>
       <p>ID orqali 1–5 daqiqada tushadi (Global)</p>
     </div>
-
     <div class="tabs">
       <button class="tab-btn active" id="tabUc" onclick="switchTab('uc')">🪙 UC</button>
       <button class="tab-btn" id="tabPacks" onclick="switchTab('packs')">👑 Prime va paketlar</button>
     </div>
-
-    <!-- UC Grid -->
     <div class="grid" id="ucGrid"></div>
-
-    <!-- Prime & Packs Grid -->
     <div class="grid hidden" id="packsGrid"></div>
   </main>
 
-  <!-- DEPOSIT VIEW -->
+  <!-- DEPOSIT -->
   <main class="container hidden" id="depositView">
     <div class="subhead">
       <button class="back-pill" onclick="openView('shop')">‹ Orqaga</button>
       <h2>Hisobni to'ldirish</h2>
     </div>
-
-    <div class="deposit-box">
-      <label class="deposit-label">To'lov qilmoqchi bo'lgan summangizni kiriting</label>
+    <div class="box">
+      <label style="font-size:13px; color:var(--muted);">To'lov qilmoqchi bo'lgan summangizni kiriting</label>
       <div class="amount-input-wrap">
         <input type="number" id="depositAmount" value="60000" min="10000" oninput="updateDepositBtn()" />
-        <span>so'm</span>
+        <span style="color:var(--muted); font-weight:600;">so'm</span>
       </div>
-
       <div class="preset-grid">
         <button class="preset-btn" onclick="setAmount(20000)">20 000</button>
         <button class="preset-btn" onclick="setAmount(50000)">50 000</button>
@@ -653,55 +266,62 @@
         <button class="preset-btn" onclick="setAmount(500000)">500 000</button>
         <button class="preset-btn" onclick="setAmount(1000000)">1 000 000</button>
       </div>
+      <button class="btn-purple" id="depositSubmitBtn" onclick="showCardPayment()">Davom etish • 60 000 so'm →</button>
 
-      <button class="btn-purple" id="depositSubmitBtn" onclick="submitDeposit()">
-        Davom etish • 60 000 so'm →
-      </button>
-
-      <div class="deposit-note">
-        🔒 Keyingi oynada karta raqami chiqadi. Pulni o'tkazib, <b>chekni (skrinshot)</b> yuborasiz — admin tekshirgach balansingizga qo'shiladi. Har bir chek faqat bir marta hisoblanadi.
+      <div class="card-box hidden" id="cardPaymentBox">
+        <div style="font-size:12px; color:#a5f3fc; font-weight:700;">TO'LOV KARTASI</div>
+        <div class="card-num" id="cardNumberDisplay">9860 3501 6822 7964</div>
+        <div style="font-size:13px; color:var(--muted);" id="cardHolderDisplay">YAKHYOKHON KHAMIDJONOV • Summa: 60 000 so'm</div>
+        <button class="btn-outline" onclick="copyCardNumber()">📋 Karta raqamini nusxalash</button>
+        <button class="btn-gold" style="margin-top:10px;" onclick="confirmReceiptSent()">✅ Chek yuborildi (Botga xabar)</button>
       </div>
 
-      <button class="btn-outline" onclick="contactAdmin()">
-        💬 Savol bo'lsa — admin bilan bog'lanish
-      </button>
+      <button class="btn-outline" onclick="contactAdmin()">💬 Savol bo'lsa — admin bilan bog'lanish</button>
     </div>
 
-    <div class="deposit-box" style="text-align:center;">
-      <div style="text-align:left; font-size:15px; font-weight:700; margin-bottom:14px;">To'ldirish tarixi</div>
-      <div style="font-size:32px; margin-bottom:6px;">💳</div>
-      <div style="font-size:13px; color:var(--muted);">Hozircha to'ldirish yo'q</div>
+    <div class="box">
+      <div style="font-size:15px; font-weight:700; margin-bottom:10px;">To'ldirish tarixi</div>
+      <div id="depositHistory"></div>
     </div>
   </main>
 
-  <!-- Sticky Bottom Bar -->
+  <!-- ORDERS -->
+  <main class="container hidden" id="ordersView">
+    <div class="subhead">
+      <button class="back-pill" onclick="openView('shop')">‹ Orqaga</button>
+      <h2>Buyurtmalarim</h2>
+    </div>
+    <div class="box">
+      <div id="ordersList"></div>
+    </div>
+  </main>
+
+  <!-- BOTTOM BAR -->
   <div class="bottom-bar" id="bottomBar">
     <div class="bottom-inner">
       <input type="text" class="id-input" id="pubgIdInput" placeholder="PUBG ID: 5123456789" inputmode="numeric" />
       <div class="bottom-meta" id="ucMeta">
         <span>Balans: <b id="bottomBalance">0 so'm</b></span>
-        <span class="missing" id="missingText">Paket tanlanmagan</span>
+        <span id="missingText" style="color:#f87171; font-weight:600;">Paket tanlanmagan</span>
       </div>
-      <div id="packSelectedLabel" class="hidden" style="font-size:12px; color:var(--muted); margin-bottom:8px;">
-        Paket tanlanmagan
-      </div>
+      <div id="packSelectedLabel" class="hidden" style="font-size:12px; color:var(--muted); margin-bottom:8px;">Paket tanlanmagan</div>
       <button class="btn-gold" id="actionBtn" onclick="handleMainAction()">Balansni to'ldirish</button>
     </div>
   </div>
 
   <script>
+    const CARD_NUMBER = "9860 3501 6822 7964";
+    const CARD_HOLDER = "YAKHYOKHON KHAMIDJONOV";
+    const ADMIN_USERNAME = "xonmillioner";
+
     const tg = window.Telegram?.WebApp;
     if (tg) {
-      tg.ready();
-      tg.expand();
-      const user = tg.initDataUnsafe?.user;
-      if (user?.first_name) {
-        document.getElementById("userAvatar").textContent = user.first_name[0].toUpperCase();
-      }
+      tg.ready(); tg.expand();
+      const u = tg.initDataUnsafe?.user;
+      if (u?.first_name) document.getElementById("userAvatar").textContent = u.first_name[0].toUpperCase();
     }
 
-    const ADMIN_USERNAME = "khamidov_ucbot"; // O'zingizning admin @username ingizni yozing
-    let userBalance = 0;
+    let state = JSON.parse(localStorage.getItem("khamidov_uc_state") || '{"balance":0,"orders":[],"deposits":[]}');
     let activeTab = "uc";
     let selectedItem = null;
 
@@ -734,174 +354,149 @@
       { id: "mythic_pack", title: "Mythic Emblem Pack", price: 60900, icon: "💎" }
     ];
 
-    function fmt(num) {
-      return num.toString().replace(/\B(?=(\d{3})+(?!\d))/g, " ") + " so'm";
+    function fmt(n) { return Number(n || 0).toString().replace(/\B(?=(\d{3})+(?!\d))/g, " ") + " so'm"; }
+    function saveState() { localStorage.setItem("khamidov_uc_state", JSON.stringify(state)); }
+    function toast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg; el.style.display = "block";
+      setTimeout(() => el.style.display = "none", 2200);
     }
 
-    function renderGrid(list, containerId) {
-      const container = document.getElementById(containerId);
-      container.innerHTML = "";
+    function renderGrid(list, id) {
+      const el = document.getElementById(id);
+      el.innerHTML = "";
       list.forEach(item => {
-        const div = document.createElement("div");
-        div.className = `card ${item.full ? "full-width" : ""} ${selectedItem?.id === item.id ? "selected" : ""}`;
-        div.onclick = () => selectItem(item);
-        div.innerHTML = `
+        const d = document.createElement("div");
+        d.className = `card ${item.full ? "full-width" : ""} ${selectedItem?.id === item.id ? "selected" : ""}`;
+        d.onclick = () => { selectedItem = item; renderAll(); updateBottomBar(); };
+        d.innerHTML = `
           <div class="card-check">✓</div>
           ${item.tag ? `<span class="tag ${item.popular ? "popular" : ""}">${item.tag}</span>` : ""}
           <div class="card-icon">${item.icon}</div>
-          <div>
-            <div class="card-title">${item.title}</div>
-            <div class="card-price">${fmt(item.price)}</div>
-          </div>
+          <div><div class="card-title">${item.title}</div><div class="card-price">${fmt(item.price)}</div></div>
         `;
-        container.appendChild(div);
+        el.appendChild(d);
       });
     }
-
-    function selectItem(item) {
-      selectedItem = item;
-      renderGrid(ucPackages, "ucGrid");
-      renderGrid(packPackages, "packsGrid");
-      updateBottomBar();
-    }
+    function renderAll() { renderGrid(ucPackages, "ucGrid"); renderGrid(packPackages, "packsGrid"); renderHistory(); }
 
     function switchTab(tab) {
-      activeTab = tab;
-      selectedItem = null;
+      activeTab = tab; selectedItem = null;
       document.getElementById("tabUc").classList.toggle("active", tab === "uc");
       document.getElementById("tabPacks").classList.toggle("active", tab === "packs");
       document.getElementById("ucGrid").classList.toggle("hidden", tab !== "uc");
       document.getElementById("packsGrid").classList.toggle("hidden", tab !== "packs");
-      updateBottomBar();
+      renderAll(); updateBottomBar();
     }
 
     function updateBottomBar() {
+      document.getElementById("headerBalance").textContent = fmt(state.balance);
+      document.getElementById("bottomBalance").textContent = fmt(state.balance);
       const btn = document.getElementById("actionBtn");
-      const ucMeta = document.getElementById("ucMeta");
-      const packLabel = document.getElementById("packSelectedLabel");
-      const missingText = document.getElementById("missingText");
-
-      document.getElementById("headerBalance").textContent = fmt(userBalance);
-      document.getElementById("bottomBalance").textContent = fmt(userBalance);
+      const miss = document.getElementById("missingText");
+      const packLbl = document.getElementById("packSelectedLabel");
 
       if (activeTab === "uc") {
-        ucMeta.classList.remove("hidden");
-        packLabel.classList.add("hidden");
+        document.getElementById("ucMeta").classList.remove("hidden");
+        packLbl.classList.add("hidden");
         btn.className = "btn-gold";
-
         if (!selectedItem) {
-          missingText.textContent = "Paket tanlanmagan";
+          miss.style.color = "#f87171"; miss.textContent = "Paket tanlanmagan";
           btn.textContent = "Balansni to'ldirish";
-        } else if (userBalance < selectedItem.price) {
-          missingText.textContent = "Yetmaydi: " + fmt(selectedItem.price - userBalance);
+        } else if (state.balance < selectedItem.price) {
+          miss.style.color = "#f87171"; miss.textContent = "Yetmaydi: " + fmt(selectedItem.price - state.balance);
           btn.textContent = "💳 Balansni to'ldirish";
         } else {
-          missingText.textContent = "Tanlandi: " + selectedItem.title;
-          missingText.style.color = "#4ade80";
+          miss.style.color = "#4ade80"; miss.textContent = "Tanlandi: " + selectedItem.title;
           btn.textContent = "Buyurtma berish • " + fmt(selectedItem.price);
         }
       } else {
-        ucMeta.classList.add("hidden");
-        packLabel.classList.remove("hidden");
+        document.getElementById("ucMeta").classList.add("hidden");
+        packLbl.classList.remove("hidden");
         btn.className = "btn-purple";
-        packLabel.textContent = selectedItem ? `${selectedItem.title} • ${fmt(selectedItem.price)}` : "Paket tanlanmagan";
+        packLbl.textContent = selectedItem ? `${selectedItem.title} • ${fmt(selectedItem.price)}` : "Paket tanlanmagan";
         btn.textContent = "Paket buyurtma berish";
       }
     }
 
     function handleMainAction() {
       const pubgId = document.getElementById("pubgIdInput").value.trim();
-
-      if (!selectedItem) {
+      if (!selectedItem) { openView("deposit"); return; }
+      if (state.balance < selectedItem.price) {
+        setAmount(selectedItem.price - state.balance);
         openView("deposit");
+        showCardPayment();
         return;
       }
+      if (!/^\d{6,14}$/.test(pubgId)) { toast("To'g'ri PUBG ID kiriting (6–14 raqam)"); return; }
 
-      if (activeTab === "uc" && userBalance < selectedItem.price) {
-        setAmount(selectedItem.price - userBalance);
-        openView("deposit");
-        return;
-      }
-
-      if (!pubgId) {
-        alert("Iltimos, PUBG ID raqamingizni kiriting!");
-        return;
-      }
-
-      const payload = {
-        action: "order",
-        type: activeTab,
-        item: selectedItem.title,
-        price: selectedItem.price,
-        pubg_id: pubgId
+      const order = {
+        action: "order", type: activeTab, item: selectedItem.title,
+        price: selectedItem.price, pubg_id: pubgId, date: new Date().toLocaleString()
       };
+      state.balance -= selectedItem.price;
+      state.orders.unshift(order);
+      saveState(); updateBottomBar(); renderHistory();
 
-      if (tg) {
-        tg.sendData(JSON.stringify(payload));
-      } else {
-        alert("Buyurtma yuborildi:\n" + JSON.stringify(payload, null, 2));
-      }
+      if (tg && tg.initDataUnsafe?.query_id) tg.sendData(JSON.stringify(order));
+      toast("Buyurtma saqlandi! Admin tekshiradi.");
     }
 
-    function openView(view) {
-      document.getElementById("shopView").classList.toggle("hidden", view !== "shop");
-      document.getElementById("depositView").classList.toggle("hidden", view !== "deposit");
-      document.getElementById("bottomBar").classList.toggle("hidden", view !== "shop");
-    }
-
-    function toggleDrawer(open) {
-      document.getElementById("drawer").classList.toggle("open", open);
-      document.getElementById("drawerOverlay").classList.toggle("open", open);
-    }
-
-    function setAmount(val) {
-      document.getElementById("depositAmount").value = val;
-      updateDepositBtn();
-    }
-
+    function setAmount(v) { document.getElementById("depositAmount").value = v; updateDepositBtn(); }
     function updateDepositBtn() {
-      const val = parseInt(document.getElementById("depositAmount").value || "0", 10);
-      document.getElementById("depositSubmitBtn").textContent = `Davom etish • ${fmt(val)} →`;
+      const v = parseInt(document.getElementById("depositAmount").value || "0", 10);
+      document.getElementById("depositSubmitBtn").textContent = `Davom etish • ${fmt(v)} →`;
+    }
+    function showCardPayment() {
+      const v = parseInt(document.getElementById("depositAmount").value || "0", 10);
+      if (v < 10000) { toast("Minimal summa: 10 000 so'm"); return; }
+      document.getElementById("cardNumberDisplay").textContent = CARD_NUMBER;
+      document.getElementById("cardHolderDisplay").textContent = `${CARD_HOLDER} • Summa: ${fmt(v)}`;
+      document.getElementById("cardPaymentBox").classList.remove("hidden");
+    }
+    function copyCardNumber() {
+      navigator.clipboard?.writeText(CARD_NUMBER.replace(/\s+/g, ""));
+      toast("Karta raqami nusxalandi");
+    }
+    function confirmReceiptSent() {
+      const v = parseInt(document.getElementById("depositAmount").value || "0", 10);
+      const dep = { action: "deposit", amount: v, date: new Date().toLocaleString(), status: "Kutilmoqda" };
+      state.deposits.unshift(dep);
+      saveState(); renderHistory();
+      if (tg && tg.initDataUnsafe?.query_id) tg.sendData(JSON.stringify(dep));
+      toast("So'rov yuborildi. Chekni @xonmillioner ga yuboring.");
     }
 
-    function submitDeposit() {
-      const val = parseInt(document.getElementById("depositAmount").value || "0", 10);
-      if (val < 10000) {
-        alert("Minimal to'ldirish summasi: 10 000 so'm");
-        return;
-      }
-      const payload = { action: "deposit", amount: val };
-      if (tg) {
-        tg.sendData(JSON.stringify(payload));
-      } else {
-        alert("Hisobni to'ldirish so'rovi: " + fmt(val));
-      }
+    function renderHistory() {
+      const depEl = document.getElementById("depositHistory");
+      depEl.innerHTML = state.deposits.length
+        ? state.deposits.map(d => `<div class="history-item"><b>${fmt(d.amount)}</b> — ${d.status}<br><span style="color:var(--muted); font-size:11px;">${d.date}</span></div>`).join("")
+        : `<div style="text-align:center; color:var(--muted); font-size:13px;">Hozircha to'ldirish yo'q</div>`;
+
+      const ordEl = document.getElementById("ordersList");
+      ordEl.innerHTML = state.orders.length
+        ? state.orders.map(o => `<div class="history-item"><b>${o.item}</b> (${fmt(o.price)})<br>ID: <code>${o.pubg_id}</code> • <span style="color:var(--muted); font-size:11px;">${o.date}</span></div>`).join("")
+        : `<div style="text-align:center; color:var(--muted); font-size:13px;">Hozircha buyurtma yo'q</div>`;
     }
 
+    function openView(v) {
+      document.getElementById("shopView").classList.toggle("hidden", v !== "shop");
+      document.getElementById("depositView").classList.toggle("hidden", v !== "deposit");
+      document.getElementById("ordersView").classList.toggle("hidden", v !== "orders");
+      document.getElementById("bottomBar").classList.toggle("hidden", v !== "shop");
+    }
+    function toggleDrawer(o) {
+      document.getElementById("drawer").classList.toggle("open", o);
+      document.getElementById("drawerOverlay").classList.toggle("open", o);
+    }
     function contactAdmin() {
-      if (tg) tg.openTelegramLink(`https://t.me/${ADMIN_USERNAME}`);
-      else window.open(`https://t.me/${ADMIN_USERNAME}`, "_blank");
+      const url = `https://t.me/${ADMIN_USERNAME}`;
+      if (tg && tg.openTelegramLink) tg.openTelegramLink(url); else window.open(url, "_blank");
     }
+    function refreshApp() { toggleDrawer(false); location.reload(); }
+    function tgClose() { if (tg) tg.close(); }
 
-    function showOrders() {
-      toggleDrawer(false);
-      alert("Oxirgi buyurtmalaringiz bot orqali ko'rsatiladi.");
-    }
-
-    function refreshApp() {
-      toggleDrawer(false);
-      location.reload();
-    }
-
-    function tgClose() {
-      if (tg) tg.close();
-    }
-
-    // Init
-    renderGrid(ucPackages, "ucGrid");
-    renderGrid(packPackages, "packsGrid");
-    updateBottomBar();
-    updateDepositBtn();
+    renderAll(); updateBottomBar(); updateDepositBtn();
   </script>
 </body>
 </html>
