@@ -1,0 +1,337 @@
+<!doctype html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Khamidov UC Shop</title>
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <style>
+    :root {
+      --bg: #0c0816;
+      --card: #181129;
+      --card-2: #211738;
+      --border: #35245c;
+      --purple: #7c3aed;
+      --purple-2: #5b21b6;
+      --text: #f5f3ff;
+      --muted: #a79ec4;
+      --gold: #f59e0b;
+      --green: #22c55e;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      padding: 14px;
+    }
+    .top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+    .brand { font-weight: 800; font-size: 16px; letter-spacing: .3px; }
+    .pill {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      padding: 7px 12px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+    }
+    .banner {
+      background: linear-gradient(135deg, #2d1659 0%, #152b20 100%);
+      border: 1px solid #3f2b6b;
+      border-radius: 18px;
+      padding: 16px;
+      margin-bottom: 12px;
+    }
+    .status {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(0,0,0,.35);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--green); }
+    .bal-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 12px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+    .muted { color: var(--muted); font-size: 12px; }
+    .btn {
+      background: var(--purple);
+      color: #fff;
+      border: 0;
+      border-radius: 12px;
+      padding: 10px 14px;
+      font-weight: 700;
+      font-size: 13px;
+      cursor: pointer;
+    }
+    .btn.secondary { background: var(--card-2); border: 1px solid var(--border); }
+    .btn.full { width: 100%; }
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    .item {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .tag {
+      align-self: flex-start;
+      background: var(--gold);
+      color: #111;
+      font-size: 10px;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 6px;
+    }
+    .card-pay {
+      background: linear-gradient(135deg, #6d28d9, #3b0764);
+      border-radius: 18px;
+      padding: 16px;
+      margin: 12px 0;
+      border: 1px solid #9333ea;
+    }
+    .card-num {
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: 1px;
+      margin: 10px 0 4px;
+      word-break: break-word;
+    }
+    input, select {
+      width: 100%;
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 11px 12px;
+      margin-top: 8px;
+      font-size: 14px;
+    }
+    ol { padding-left: 18px; color: var(--muted); font-size: 13px; line-height: 1.5; }
+    .toast {
+      position: fixed;
+      bottom: 14px;
+      left: 14px;
+      right: 14px;
+      background: #111827;
+      border: 1px solid #4b5563;
+      color: #fff;
+      padding: 10px 12px;
+      border-radius: 12px;
+      font-size: 13px;
+      display: none;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <!-- HOME VIEW -->
+  <div id="home-view">
+    <div class="top">
+      <div class="brand">KHAMIDOV UC</div>
+      <div class="pill" id="bal-pill">0 so'm</div>
+    </div>
+
+    <div class="banner">
+      <div class="status"><span class="dot"></span> ONLINE • PUBG Mobile Global UC</div>
+      <h2 style="margin:10px 0 4px; font-size:20px;">ID orqali tezkor to‘ldirish</h2>
+      <div class="muted">Faqat Global versiya • Player ID kifoya</div>
+    </div>
+
+    <div class="bal-box">
+      <div>
+        <div class="muted">Balansingiz</div>
+        <div style="font-weight:800; font-size:16px;" id="bal-main">0 so'm</div>
+      </div>
+      <button class="btn" onclick="openTopup()">+ Hisobni to‘ldirish</button>
+    </div>
+
+    <div class="grid" id="packages"></div>
+  </div>
+
+  <!-- TOPUP VIEW -->
+  <div id="topup-view" style="display:none;">
+    <div class="top">
+      <button class="btn secondary" onclick="goHome()">← Orqaga</button>
+      <div class="pill" id="bal-pill-2">0 so'm</div>
+    </div>
+
+    <h3 style="margin:0 0 8px;">Hisobni to‘ldirish</h3>
+
+    <div class="bal-box">
+      <span class="muted">To‘lov summasi</span>
+      <select id="amount-select" style="width:auto; margin:0; padding:7px 10px;" onchange="syncAmount()">
+        <option value="12000">12 000 so'm</option>
+        <option value="24000">24 000 so'm</option>
+        <option value="36000">36 000 so'm</option>
+        <option value="48000">48 000 so'm</option>
+        <option value="60000">60 000 so'm</option>
+        <option value="120000">120 000 so'm</option>
+        <option value="300000">300 000 so'm</option>
+        <option value="600000">600 000 so'm</option>
+      </select>
+    </div>
+
+    <div class="card-pay">
+      <div style="display:flex; justify-content:space-between; font-size:12px; opacity:.9;">
+        <span>💳 SHU KARTAGA O‘TKAZING</span>
+        <span id="order-code">#101</span>
+      </div>
+      <div class="card-num" id="card-number">9860 3501 6822 7964</div>
+      <div style="font-size:13px; font-weight:600;" id="card-owner">KHAMIDJONOV YAKHYOKHON</div>
+      <div class="muted" style="color:#e9d5ff; margin-top:2px;">(Chek oling iltimos)</div>
+      <button class="btn full" style="margin-top:12px; background:rgba(255,255,255,.16);" onclick="copyCard()">
+        📋 Karta raqamidan nusxa olish
+      </button>
+    </div>
+
+    <ol>
+      <li>Yuqoridagi kartaga <b id="amt-text">12 000 so'm</b> o‘tkazing.</li>
+      <li>To‘lov chekini (skrinshot yoki PDF) pastga yuklang.</li>
+      <li>Admin tekshirgach balansingiz to‘ldiriladi va botga xabar keladi.</li>
+    </ol>
+
+    <input type="file" id="receipt-file" accept="image/*,.pdf" />
+    <input type="text" id="note-input" placeholder="Izoh (ixtiyoriy): masalan, qaysi kartadan o‘tkazdingiz" />
+    <button class="btn full" style="margin-top:10px;" onclick="submitReceipt()">Chekni yuborish</button>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const tg = window.Telegram.WebApp;
+    tg.expand();
+
+    const CONFIG = {
+      cardNumber: "9860 3501 6822 7964",
+      cardOwner: "KHAMIDJONOV YAKHYOKHON",
+      balance: 0
+    };
+
+    const PACKAGES = [
+      { uc: "60 UC", price: 12000, tag: "START" },
+      { uc: "120 UC", price: 24000, tag: "TOP" },
+      { uc: "180 UC", price: 36000, tag: "POP" },
+      { uc: "240 UC", price: 48000, tag: "POP" },
+      { uc: "325 UC", price: 60000, tag: "TOP" },
+      { uc: "660 UC", price: 120000, tag: "BEST" },
+      { uc: "1800 UC", price: 300000, tag: "VIP" },
+      { uc: "3850 UC", price: 600000, tag: "MAX" }
+    ];
+
+    let paymentCode = "#" + Math.floor(100 + Math.random() * 900);
+
+    function fmt(n) {
+      return Number(n).toLocaleString("ru-RU").replace(/,/g, " ") + " so'm";
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.style.display = "block";
+      setTimeout(() => t.style.display = "none", 2500);
+    }
+
+    function renderBalance() {
+      const text = fmt(CONFIG.balance);
+      document.getElementById("bal-pill").textContent = text;
+      document.getElementById("bal-pill-2").textContent = text;
+      document.getElementById("bal-main").textContent = text;
+    }
+
+    function renderPackages() {
+      const box = document.getElementById("packages");
+      box.innerHTML = PACKAGES.map(p => `
+        <div class="item">
+          <span class="tag">${p.tag}</span>
+          <div style="font-weight:800; font-size:16px;">${p.uc}</div>
+          <div class="muted">${fmt(p.price)}</div>
+          <button class="btn full" style="margin-top:4px;" onclick="buyUc('${p.uc}', ${p.price})">Olish</button>
+        </div>
+      `).join("");
+    }
+
+    function buyUc(uc, price) {
+      const playerId = prompt("PUBG Mobile Global Player ID kiriting:");
+      if (!playerId || !/^\d{6,14}$/.test(playerId.trim())) {
+        showToast("To‘g‘ri raqamli Player ID kiriting.");
+        return;
+      }
+      tg.sendData(JSON.stringify({
+        action: "order_uc",
+        version: "GLOBAL",
+        uc,
+        price,
+        playerId: playerId.trim()
+      }));
+    }
+
+    function openTopup() {
+      paymentCode = "#" + Math.floor(100 + Math.random() * 900);
+      document.getElementById("order-code").textContent = paymentCode;
+      document.getElementById("card-number").textContent = CONFIG.cardNumber;
+      document.getElementById("card-owner").textContent = CONFIG.cardOwner;
+      syncAmount();
+      document.getElementById("home-view").style.display = "none";
+      document.getElementById("topup-view").style.display = "block";
+    }
+
+    function goHome() {
+      document.getElementById("topup-view").style.display = "none";
+      document.getElementById("home-view").style.display = "block";
+    }
+
+    function syncAmount() {
+      const amt = Number(document.getElementById("amount-select").value);
+      document.getElementById("amt-text").textContent = fmt(amt);
+    }
+
+    function copyCard() {
+      navigator.clipboard?.writeText(CONFIG.cardNumber.replace(/\s+/g, ""));
+      showToast("Karta raqami nusxalandi.");
+    }
+
+    function submitReceipt() {
+      const file = document.getElementById("receipt-file").files[0];
+      if (!file) {
+        showToast("Avval chek rasm yoki PDF tanlang.");
+        return;
+      }
+      const amt = Number(document.getElementById("amount-select").value);
+      const note = document.getElementById("note-input").value.trim();
+      tg.sendData(JSON.stringify({
+        action: "topup_receipt",
+        code: paymentCode,
+        amount: amt,
+        fileName: file.name,
+        note
+      }));
+    }
+
+    renderBalance();
+    renderPackages();
+  </script>
+</body>
+</html>
