@@ -225,6 +225,9 @@
     <div class="drawer-item" onclick="refreshApp()">
       <div><div style="font-weight:700;">🔄 Yangilash</div><div style="font-size:12px; color:var(--muted);">Balans va narxlarni yangilash</div></div>
     </div>
+    <div class="drawer-item" onclick="clearHistory()">
+      <div><div style="font-weight:700;">🗑️ Tarixni tozalash</div><div style="font-size:12px; color:var(--muted);">Test yozuvlarni o'chirish</div></div>
+    </div>
   </aside>
 
   <!-- SHOP -->
@@ -273,7 +276,8 @@
         <div class="card-num" id="cardNumberDisplay">9860 3501 6822 7964</div>
         <div style="font-size:13px; color:var(--muted);" id="cardHolderDisplay">YAKHYOKHON KHAMIDJONOV • Summa: 60 000 so'm</div>
         <button class="btn-outline" onclick="copyCardNumber()">📋 Karta raqamini nusxalash</button>
-        <button class="btn-gold" style="margin-top:10px;" onclick="confirmReceiptSent()">✅ Chek yuborildi (Botga xabar)</button>
+        <input type="file" id="receiptFile" accept="image/*" style="margin-top:12px; width:100%; color:#cbd5e1;" />
+        <button class="btn-gold" style="margin-top:10px;" id="uploadBtn" onclick="uploadReceipt()">📤 Chekni yuborish</button>
       </div>
 
       <button class="btn-outline" onclick="contactAdmin()">💬 Savol bo'lsa — admin bilan bog'lanish</button>
@@ -313,6 +317,7 @@
     const CARD_NUMBER = "9860 3501 6822 7964";
     const CARD_HOLDER = "YAKHYOKHON KHAMIDJONOV";
     const ADMIN_USERNAME = "xonmillioner";
+    const API_URL = "https://SIZNING-RENDER-SERVIS.onrender.com";
 
     const tg = window.Telegram?.WebApp;
     if (tg) {
@@ -359,7 +364,29 @@
     function toast(msg) {
       const el = document.getElementById("toast");
       el.textContent = msg; el.style.display = "block";
-      setTimeout(() => el.style.display = "none", 2200);
+      setTimeout(() => el.style.display = "none", 2400);
+    }
+
+    function getUserInfo() {
+      const u = tg?.initDataUnsafe?.user;
+      const userId = u?.id || 0;
+      const username = u?.username ? `@${u.username}` : (userId ? `ID:${userId}` : "guest");
+      return { userId, username };
+    }
+
+    async function syncBalance() {
+      const { userId } = getUserInfo();
+      if (!userId || API_URL.includes("SIZNING-RENDER-SERVIS")) return;
+      try {
+        const res = await fetch(`${API_URL}/api/balance?user_id=${userId}`);
+        if (!res.ok) return;
+        const data = await res.json();
+        if (typeof data.balance === "number") {
+          state.balance = data.balance;
+          saveState();
+          updateBottomBar();
+        }
+      } catch (_) {}
     }
 
     function renderGrid(list, id) {
@@ -419,7 +446,7 @@
       }
     }
 
-    function handleMainAction() {
+    async function handleMainAction() {
       const pubgId = document.getElementById("pubgIdInput").value.trim();
       if (!selectedItem) { openView("deposit"); return; }
       if (state.balance < selectedItem.price) {
@@ -430,16 +457,32 @@
       }
       if (!/^\d{6,14}$/.test(pubgId)) { toast("To'g'ri PUBG ID kiriting (6–14 raqam)"); return; }
 
+      const { userId, username } = getUserInfo();
       const order = {
         action: "order", type: activeTab, item: selectedItem.title,
-        price: selectedItem.price, pubg_id: pubgId, date: new Date().toLocaleString()
+        price: selectedItem.price, pubg_id: pubgId, user_id: userId, username,
+        date: new Date().toLocaleString()
       };
-      state.balance -= selectedItem.price;
+
+      if (userId && !API_URL.includes("SIZNING-RENDER-SERVIS")) {
+        const res = await fetch(`${API_URL}/api/order`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(order)
+        });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok || !data.ok) {
+          toast(data.error || "Buyurtmada xato");
+          return;
+        }
+        state.balance = data.balance;
+      } else {
+        state.balance -= selectedItem.price;
+      }
+
       state.orders.unshift(order);
       saveState(); updateBottomBar(); renderHistory();
-
-      if (tg && tg.initDataUnsafe?.query_id) tg.sendData(JSON.stringify(order));
-      toast("Buyurtma saqlandi! Admin tekshiradi.");
+      toast("Buyurtma yuborildi!");
     }
 
     function setAmount(v) { document.getElementById("depositAmount").value = v; updateDepositBtn(); }
@@ -458,13 +501,41 @@
       navigator.clipboard?.writeText(CARD_NUMBER.replace(/\s+/g, ""));
       toast("Karta raqami nusxalandi");
     }
-    function confirmReceiptSent() {
-      const v = parseInt(document.getElementById("depositAmount").value || "0", 10);
-      const dep = { action: "deposit", amount: v, date: new Date().toLocaleString(), status: "Kutilmoqda" };
-      state.deposits.unshift(dep);
-      saveState(); renderHistory();
-      if (tg && tg.initDataUnsafe?.query_id) tg.sendData(JSON.stringify(dep));
-      toast("So'rov yuborildi. Chekni @xonmillioner ga yuboring.");
+
+    async function uploadReceipt() {
+      const fileInput = document.getElementById("receiptFile");
+      const amount = parseInt(document.getElementById("depositAmount").value || "0", 10);
+      const file = fileInput.files?.[0];
+      const { userId, username } = getUserInfo();
+
+      if (amount < 10000) { toast("Minimal summa: 10 000 so'm"); return; }
+      if (!file) { toast("Avval chek skrinshotini tanlang"); return; }
+      if (API_URL.includes("SIZNING-RENDER-SERVIS")) { toast("API_URL manzilini kiriting"); return; }
+
+      const btn = document.getElementById("uploadBtn");
+      btn.disabled = true;
+      btn.textContent = "Yuborilmoqda...";
+
+      try {
+        const form = new FormData();
+        form.append("photo", file);
+        form.append("amount", String(amount));
+        form.append("user_id", String(userId));
+        form.append("username", username);
+
+        const res = await fetch(`${API_URL}/api/deposit`, { method: "POST", body: form });
+        if (!res.ok) { toast("Serverga yuborishda xato"); return; }
+
+        state.deposits.unshift({ action: "deposit", amount, date: new Date().toLocaleString(), status: "Tekshirilmoqda" });
+        saveState(); renderHistory();
+        fileInput.value = "";
+        toast("Chek yuborildi! Admin tasdiqlashini kuting.");
+      } catch (_) {
+        toast("Tarmoq xatosi");
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "📤 Chekni yuborish";
+      }
     }
 
     function renderHistory() {
@@ -484,6 +555,7 @@
       document.getElementById("depositView").classList.toggle("hidden", v !== "deposit");
       document.getElementById("ordersView").classList.toggle("hidden", v !== "orders");
       document.getElementById("bottomBar").classList.toggle("hidden", v !== "shop");
+      if (v === "shop" || v === "deposit") syncBalance();
     }
     function toggleDrawer(o) {
       document.getElementById("drawer").classList.toggle("open", o);
@@ -493,10 +565,15 @@
       const url = `https://t.me/${ADMIN_USERNAME}`;
       if (tg && tg.openTelegramLink) tg.openTelegramLink(url); else window.open(url, "_blank");
     }
-    function refreshApp() { toggleDrawer(false); location.reload(); }
+    function refreshApp() { toggleDrawer(false); syncBalance(); renderAll(); updateBottomBar(); toast("Yangilandi"); }
+    function clearHistory() {
+      state.orders = []; state.deposits = [];
+      saveState(); renderHistory(); toggleDrawer(false);
+      toast("Tarix tozalandi");
+    }
     function tgClose() { if (tg) tg.close(); }
 
-    renderAll(); updateBottomBar(); updateDepositBtn();
+    renderAll(); updateBottomBar(); updateDepositBtn(); syncBalance();
   </script>
 </body>
 </html>
