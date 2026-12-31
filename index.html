@@ -7,570 +7,486 @@
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
   <style>
     :root {
-      --bg: #0f0d1a;
-      --card: #1a182b;
-      --border: #2e2a4a;
-      --text: #ffffff;
-      --muted: #9a96b5;
-      --gold-grad: linear-gradient(135deg, #ffd14d, #f5a623);
-      --purple-grad: linear-gradient(135deg, #a855f7, #7c3aed);
+      --bg: #0b0e14;
+      --card: #131824;
+      --card-2: #192030;
+      --border: rgba(255, 255, 255, 0.08);
+      --text: #f3f6fc;
+      --muted: #9aa6bd;
+      --gold: #f5b942;
+      --gold-2: #d98f18;
       --green: #22c55e;
+      --red: #ef4444;
     }
 
     * {
       box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
       -webkit-tap-highlight-color: transparent;
     }
 
     body {
-      background: var(--bg);
+      margin: 0;
+      padding: 14px 14px 96px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: radial-gradient(circle at top, #182238 0%, var(--bg) 55%);
       color: var(--text);
-      padding-bottom: 155px;
       min-height: 100vh;
     }
 
-    .header {
+    .topbar {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 12px 16px;
-      background: rgba(15, 13, 26, 0.92);
-      backdrop-filter: blur(10px);
-      position: sticky;
-      top: 0;
-      z-index: 50;
-      border-bottom: 1px solid rgba(255,255,255,0.05);
+      gap: 10px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 12px 14px;
+      margin-bottom: 12px;
     }
 
-    .header-left, .header-right { display: flex; align-items: center; gap: 10px; }
-    .menu-btn { background: transparent; border: none; color: #fff; font-size: 24px; cursor: pointer; padding: 4px; }
-    .logo-box {
-      width: 38px; height: 38px; border-radius: 12px;
-      background: var(--purple-grad); display: flex; align-items: center; justify-content: center;
-      font-size: 20px; box-shadow: 0 4px 14px rgba(139, 92, 246, 0.45);
-    }
-    .balance-pill {
-      background: var(--card); border: 1px solid var(--border);
-      padding: 7px 14px; border-radius: 999px; font-size: 14px; font-weight: 600; cursor: pointer;
-    }
-    .avatar {
-      width: 36px; height: 36px; border-radius: 50%; background: #2e2a4a;
-      border: 2px solid #8b5cf6; display: flex; align-items: center; justify-content: center;
-      font-weight: 700; font-size: 14px;
+    .brand-title {
+      font-weight: 800;
+      font-size: 16px;
+      letter-spacing: 0.4px;
+      color: var(--gold);
     }
 
-    .container { padding: 14px 16px; max-width: 520px; margin: 0 auto; }
-    .subhead { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; }
-    .back-pill {
-      background: var(--card); border: 1px solid var(--border); color: #fff;
-      padding: 7px 12px; border-radius: 999px; font-size: 13px; font-weight: 600; cursor: pointer;
+    .brand-sub {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 2px;
     }
-    .subhead h2 { font-size: 16px; font-weight: 700; }
 
-    .hero {
-      background: linear-gradient(135deg, #27324a 0%, #1a182b 100%);
-      border: 1px solid var(--border); border-radius: 18px; padding: 18px; margin-bottom: 14px;
+    .balance-box {
+      text-align: right;
     }
-    .badge-auto {
-      display: inline-flex; align-items: center; gap: 6px;
-      background: rgba(34, 197, 94, 0.16); color: #4ade80;
-      font-size: 11px; font-weight: 700; padding: 4px 10px; border-radius: 999px; margin-bottom: 10px;
+
+    .balance-label {
+      font-size: 11px;
+      color: var(--muted);
     }
-    .badge-auto::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: #4ade80; }
-    .hero h1 { font-size: 22px; font-weight: 800; margin-bottom: 4px; }
-    .hero p { font-size: 13px; color: #cbd5e1; }
+
+    .balance-val {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--green);
+      margin-top: 2px;
+    }
+
+    .btn-refresh {
+      margin-top: 6px;
+      background: var(--card-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 5px 10px;
+      font-size: 12px;
+      cursor: pointer;
+    }
 
     .tabs {
-      display: grid; grid-template-columns: 1fr 1fr; gap: 8px;
-      background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 5px; margin-bottom: 14px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 14px;
     }
+
     .tab-btn {
-      background: transparent; border: none; color: var(--muted); padding: 10px;
-      border-radius: 10px; font-size: 13px; font-weight: 700; cursor: pointer;
+      background: var(--card);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 11px;
+      font-weight: 700;
+      font-size: 14px;
+      cursor: pointer;
     }
+
     .tab-btn.active {
-      background: linear-gradient(135deg, rgba(245, 185, 42, 0.25), rgba(139, 92, 246, 0.22));
-      color: #fff; border: 1px solid rgba(245, 185, 42, 0.5);
+      background: linear-gradient(135deg, var(--gold), var(--gold-2));
+      color: #111;
+      border-color: transparent;
     }
 
-    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-    .card {
-      background: var(--card); border: 1.5px solid var(--border); border-radius: 16px; padding: 14px;
-      position: relative; cursor: pointer; display: flex; flex-direction: column; justify-content: space-between;
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
     }
-    .card.full-width { grid-column: span 2; background: linear-gradient(135deg, #27223a 0%, #1a182b 100%); }
-    .card.selected { border-color: var(--green); background: rgba(34, 197, 94, 0.08); }
-    .card-check {
-      position: absolute; top: 10px; left: 10px; width: 20px; height: 20px; border-radius: 50%;
-      background: var(--green); color: #0b1410; font-size: 12px; font-weight: 900;
-      display: none; align-items: center; justify-content: center;
-    }
-    .card.selected .card-check { display: flex; }
-    .tag {
-      position: absolute; top: 10px; right: 10px; font-size: 10px; font-weight: 700;
-      padding: 3px 8px; border-radius: 999px; background: rgba(56, 189, 248, 0.16); color: #7dd3fc;
-    }
-    .tag.popular { background: rgba(16, 185, 129, 0.18); color: #6ee7b7; }
-    .card-icon { font-size: 30px; text-align: center; margin: 14px 0 10px; }
-    .card-title { font-size: 16px; font-weight: 800; margin-bottom: 3px; }
-    .card-price { font-size: 13px; color: var(--muted); font-weight: 600; }
 
-    .box {
-      background: var(--card); border: 1px solid var(--border); border-radius: 18px; padding: 16px; margin-bottom: 14px;
+    .pack-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 12px;
+      cursor: pointer;
+      transition: transform 0.12s ease, border-color 0.12s ease;
     }
-    .amount-input-wrap {
-      display: flex; align-items: center; justify-content: space-between;
-      background: #121020; border: 1px solid var(--border); border-radius: 12px; padding: 12px 14px; margin: 10px 0 12px;
+
+    .pack-card.selected {
+      border-color: var(--gold);
+      background: var(--card-2);
+      transform: translateY(-1px);
     }
-    .amount-input-wrap input { background: transparent; border: none; color: #fff; font-size: 22px; font-weight: 800; width: 100%; outline: none; }
-    .preset-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 14px; }
-    .preset-btn {
-      background: #121020; border: 1px solid var(--border); color: #fff;
-      padding: 10px 6px; border-radius: 10px; font-size: 13px; font-weight: 700; cursor: pointer;
+
+    .pack-title {
+      font-size: 16px;
+      font-weight: 800;
     }
-    .btn-purple {
-      width: 100%; background: var(--purple-grad); color: #fff; border: none;
-      border-radius: 12px; padding: 14px; font-size: 15px; font-weight: 700; cursor: pointer;
+
+    .pack-price {
+      font-size: 13px;
+      color: var(--gold);
+      margin-top: 6px;
+      font-weight: 600;
     }
-    .btn-outline {
-      width: 100%; margin-top: 10px; background: #151829; border: 1px solid var(--border);
-      color: #fff; padding: 12px; border-radius: 12px; font-size: 13px; font-weight: 600; cursor: pointer;
+
+    .panel {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px;
+      margin-top: 12px;
+    }
+
+    .field-label {
+      display: block;
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    input[type="text"],
+    input[type="number"] {
+      width: 100%;
+      background: var(--bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 11px 12px;
+      font-size: 14px;
+      outline: none;
+      margin-bottom: 12px;
+    }
+
+    input:focus {
+      border-color: var(--gold);
     }
 
     .card-box {
-      background: #121020; border: 1px solid #3c3663; border-radius: 14px; padding: 14px; margin-top: 12px;
-    }
-    .card-num { font-size: 18px; font-weight: 800; letter-spacing: 1px; margin: 6px 0; }
-
-    .history-item {
-      background: #121020; border: 1px solid var(--border); border-radius: 12px;
-      padding: 11px 12px; margin-bottom: 8px; font-size: 13px;
-    }
-
-    .drawer-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.65); z-index: 90; display: none; }
-    .drawer {
-      position: fixed; top: 0; left: -300px; width: 280px; height: 100%;
-      background: #141222; border-right: 1px solid var(--border); z-index: 100;
-      padding: 18px 14px; transition: left 0.25s ease; overflow-y: auto;
-    }
-    .drawer.open { left: 0; }
-    .drawer-overlay.open { display: block; }
-    .drawer-head { display: flex; align-items: center; gap: 12px; margin-bottom: 18px; padding-bottom: 14px; border-bottom: 1px solid var(--border); }
-    .drawer-item {
-      background: var(--card); border: 1px solid var(--border); border-radius: 14px;
-      padding: 13px 14px; margin-bottom: 10px; cursor: pointer; display: flex; align-items: center; justify-content: space-between;
+      background: var(--card-2);
+      border: 1px dashed rgba(245, 185, 66, 0.45);
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 12px;
+      font-size: 13px;
+      line-height: 1.5;
     }
 
-    .bottom-bar {
-      position: fixed; bottom: 0; left: 0; right: 0;
-      background: rgba(20, 18, 34, 0.96); backdrop-filter: blur(12px);
-      border-top: 1px solid var(--border); padding: 12px 16px 16px; z-index: 60;
-    }
-    .bottom-inner { max-width: 520px; margin: 0 auto; }
-    .id-input {
-      width: 100%; background: #0f0d1a; border: 1px solid var(--border); color: #fff;
-      padding: 11px 12px; border-radius: 12px; font-size: 14px; font-weight: 600; outline: none; margin-bottom: 8px;
-    }
-    .bottom-meta { display: flex; justify-content: space-between; font-size: 12px; margin-bottom: 9px; color: var(--muted); }
     .btn-gold {
-      width: 100%; background: var(--gold-grad); color: #1a1405; border: none;
-      border-radius: 12px; padding: 13px; font-size: 15px; font-weight: 800; cursor: pointer;
+      width: 100%;
+      background: linear-gradient(135deg, var(--gold), var(--gold-2));
+      color: #111;
+      border: none;
+      border-radius: 14px;
+      padding: 13px;
+      font-size: 15px;
+      font-weight: 800;
+      cursor: pointer;
     }
-    .toast {
-      position: fixed; top: 68px; left: 50%; transform: translateX(-50%);
-      background: #22c55e; color: #07120b; font-weight: 700; font-size: 13px;
-      padding: 9px 16px; border-radius: 999px; z-index: 200; display: none;
+
+    .btn-gold:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
     }
-    .hidden { display: none !important; }
+
+    .hidden {
+      display: none;
+    }
+
+    .hint {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 8px;
+    }
+
+    #toast {
+      position: fixed;
+      left: 50%;
+      bottom: 22px;
+      transform: translateX(-50%);
+      background: #1f2937;
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      padding: 10px 16px;
+      border-radius: 12px;
+      font-size: 13px;
+      z-index: 9999;
+      display: none;
+      max-width: 92vw;
+      text-align: center;
+    }
   </style>
 </head>
 <body>
-  <div class="toast" id="toast"></div>
-
-  <header class="header">
-    <div class="header-left">
-      <button class="menu-btn" onclick="toggleDrawer(true)">☰</button>
-      <div class="logo-box">💎</div>
+  <div class="topbar">
+    <div>
+      <div class="brand-title">KHAMIDOV UC</div>
+      <div class="brand-sub" id="userLabel">Foydalanuvchi</div>
     </div>
-    <div class="header-right">
-      <div class="balance-pill" id="headerBalance" onclick="openView('deposit')">0 so'm</div>
-      <div class="avatar" id="userAvatar">Y</div>
-    </div>
-  </header>
-
-  <div class="drawer-overlay" id="drawerOverlay" onclick="toggleDrawer(false)"></div>
-  <aside class="drawer" id="drawer">
-    <div class="drawer-head">
-      <div class="logo-box">💎</div>
-      <div>
-        <div style="font-size:11px; color:var(--muted); font-weight:700;">KHAMIDOV</div>
-        <div style="font-size:18px; font-weight:800;">UC STORE</div>
-      </div>
-    </div>
-    <div class="drawer-item" onclick="toggleDrawer(false); openView('orders')">
-      <div><div style="font-weight:700;">🪂 Buyurtmalarim</div><div style="font-size:12px; color:var(--muted);">Oxirgi buyurtmalar holati</div></div>
-      <span>›</span>
-    </div>
-    <div class="drawer-item" onclick="toggleDrawer(false); openView('deposit')">
-      <div><div style="font-weight:700;">💳 Hisobni to'ldirish</div><div style="font-size:12px; color:var(--muted);">Karta orqali / Admin</div></div>
-      <span>›</span>
-    </div>
-    <div class="drawer-item" onclick="contactAdmin()">
-      <div><div style="font-weight:700;">💬 Yordam 24/7</div><div style="font-size:12px; color:var(--muted);">@xonmillioner</div></div>
-      <span>›</span>
-    </div>
-    <div class="drawer-item" onclick="refreshApp()">
-      <div><div style="font-weight:700;">🔄 Yangilash</div><div style="font-size:12px; color:var(--muted);">Balans va narxlarni yangilash</div></div>
-    </div>
-    <div class="drawer-item" onclick="clearHistory()">
-      <div><div style="font-weight:700;">🗑️ Tarixni tozalash</div><div style="font-size:12px; color:var(--muted);">Test yozuvlarni o'chirish</div></div>
-    </div>
-  </aside>
-
-  <main class="container" id="shopView">
-    <div class="subhead">
-      <button class="back-pill" onclick="tgClose()">‹ Orqaga</button>
-      <h2>UC paketini tanlang</h2>
-    </div>
-    <div class="hero">
-      <div class="badge-auto">AVTOMATIK</div>
-      <h1>PUBG Mobile UC</h1>
-      <p>ID orqali 1–5 daqiqada tushadi (Global)</p>
-    </div>
-    <div class="tabs">
-      <button class="tab-btn active" id="tabUc" onclick="switchTab('uc')">🪙 UC</button>
-      <button class="tab-btn" id="tabPacks" onclick="switchTab('packs')">👑 Prime va paketlar</button>
-    </div>
-    <div class="grid" id="ucGrid"></div>
-    <div class="grid hidden" id="packsGrid"></div>
-  </main>
-
-  <main class="container hidden" id="depositView">
-    <div class="subhead">
-      <button class="back-pill" onclick="openView('shop')">‹ Orqaga</button>
-      <h2>Hisobni to'ldirish</h2>
-    </div>
-    <div class="box">
-      <label style="font-size:13px; color:var(--muted);">To'lov qilmoqchi bo'lgan summangizni kiriting</label>
-      <div class="amount-input-wrap">
-        <input type="number" id="depositAmount" value="60000" min="10000" oninput="updateDepositBtn()" />
-        <span style="color:var(--muted); font-weight:600;">so'm</span>
-      </div>
-      <div class="preset-grid">
-        <button class="preset-btn" onclick="setAmount(20000)">20 000</button>
-        <button class="preset-btn" onclick="setAmount(50000)">50 000</button>
-        <button class="preset-btn" onclick="setAmount(100000)">100 000</button>
-        <button class="preset-btn" onclick="setAmount(200000)">200 000</button>
-        <button class="preset-btn" onclick="setAmount(500000)">500 000</button>
-        <button class="preset-btn" onclick="setAmount(1000000)">1 000 000</button>
-      </div>
-      <button class="btn-purple" id="depositSubmitBtn" onclick="showCardPayment()">Davom etish • 60 000 so'm →</button>
-
-      <div class="card-box hidden" id="cardPaymentBox">
-        <div style="font-size:12px; color:#a5f3fc; font-weight:700;">TO'LOV KARTASI</div>
-        <div class="card-num" id="cardNumberDisplay">9860 3501 6822 7964</div>
-        <div style="font-size:13px; color:var(--muted);" id="cardHolderDisplay">YAKHYOKHON KHAMIDJONOV • Summa: 60 000 so'm</div>
-        <button class="btn-outline" onclick="copyCardNumber()">📋 Karta raqamini nusxalash</button>
-        <input type="file" id="receiptFile" accept="image/*" style="margin-top:12px; width:100%; color:#cbd5e1;" />
-        <button class="btn-gold" style="margin-top:10px;" id="uploadBtn" onclick="uploadReceipt()">📤 Chekni yuborish</button>
-      </div>
-
-      <button class="btn-outline" onclick="contactAdmin()">💬 Savol bo'lsa — admin bilan bog'lanish</button>
-    </div>
-
-    <div class="box">
-      <div style="font-size:15px; font-weight:700; margin-bottom:10px;">To'ldirish tarixi</div>
-      <div id="depositHistory"></div>
-    </div>
-  </main>
-
-  <main class="container hidden" id="ordersView">
-    <div class="subhead">
-      <button class="back-pill" onclick="openView('shop')">‹ Orqaga</button>
-      <h2>Buyurtmalarim</h2>
-    </div>
-    <div class="box">
-      <div id="ordersList"></div>
-    </div>
-  </main>
-
-  <div class="bottom-bar" id="bottomBar">
-    <div class="bottom-inner">
-      <input type="text" class="id-input" id="pubgIdInput" placeholder="PUBG ID: 5123456789" inputmode="numeric" />
-      <div class="bottom-meta" id="ucMeta">
-        <span>Balans: <b id="bottomBalance">0 so'm</b></span>
-        <span id="missingText" style="color:#f87171; font-weight:600;">Paket tanlanmagan</span>
-      </div>
-      <div id="packSelectedLabel" class="hidden" style="font-size:12px; color:var(--muted); margin-bottom:8px;">Paket tanlanmagan</div>
-      <button class="btn-gold" id="actionBtn" onclick="handleMainAction()">Balansni to'ldirish</button>
+    <div class="balance-box">
+      <div class="balance-label">Balans</div>
+      <div class="balance-val" id="balanceVal">0 so'm</div>
+      <button class="btn-refresh" type="button" onclick="syncBalance(true)">🔄 Yangilash</button>
     </div>
   </div>
 
-  <script>
-    const CARD_NUMBER = "9860 3501 6822 7964";
-    const CARD_HOLDER = "YAKHYOKHON KHAMIDJONOV";
-    const ADMIN_USERNAME = "xonmillioner";
-    // Render'dagi servis manzilini shu yerga qo'ying (oxirida "/" bo'lmasin):
-    const API_URL = "https://khamidov-uc-7.onrender.com";
+  <div class="tabs">
+    <button class="tab-btn active" id="tabUc" type="button" onclick="switchTab('uc')">UC Xarid</button>
+    <button class="tab-btn" id="tabDeposit" type="button" onclick="switchTab('deposit')">Balans to'ldirish</button>
+  </div>
 
-    const tg = window.Telegram?.WebApp;
+  <!-- UC XARID BO'LIMI -->
+  <div id="sectionUc">
+    <div class="grid" id="packagesGrid"></div>
+
+    <div class="panel">
+      <div id="selectedPackInfo" style="font-size:14px;font-weight:700;margin-bottom:10px;color:var(--gold);">
+        Paket tanlanmagan
+      </div>
+
+      <label class="field-label" for="pubgIdInput">PUBG Mobile ID (faqat xarid qilish uchun majburiy)</label>
+      <input type="text" id="pubgIdInput" placeholder="Masalan: 5123456789" inputmode="numeric" />
+
+      <button class="btn-gold" id="orderBtn" type="button" onclick="submitOrder()">Sotib olish</button>
+    </div>
+  </div>
+
+  <!-- BALANS TO'LDIRISH BO'LIMI (PUBG ID SO'RALMAYDI) -->
+  <div id="sectionDeposit" class="hidden">
+    <div class="panel">
+      <div class="card-box">
+        <div><strong>Karta:</strong> 9860 3501 6822 7964</div>
+        <div><strong>Egasi:</strong> YAKHYOKHON KHAMIDJONOV</div>
+        <div><strong>Admin:</strong> @xonmillioner</div>
+      </div>
+
+      <label class="field-label" for="depositAmount">Summa (so'm)</label>
+      <input type="number" id="depositAmount" placeholder="Masalan: 12000" min="1000" step="1000" />
+
+      <label class="field-label" for="receiptFile">To'lov cheki (rasm)</label>
+      <input type="file" id="receiptFile" accept="image/*" style="margin-bottom:12px;width:100%;" />
+
+      <button class="btn-gold" id="depositBtn" type="button" onclick="submitDeposit()">Chekni yuborish</button>
+      <div class="hint">Balansni to'ldirishda PUBG ID so'ralmaydi. Chek tasdiqlangach «🔄 Yangilash» bosing.</div>
+    </div>
+  </div>
+
+  <div id="toast"></div>
+
+  <script>
+    const API_URL = "https://khamidov-uc-7.onrender.com";
+    const tg = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp : null;
+
     if (tg) {
-      tg.ready(); tg.expand();
-      const u = tg.initDataUnsafe?.user;
-      if (u?.first_name) document.getElementById("userAvatar").textContent = u.first_name[0].toUpperCase();
+      tg.ready();
+      tg.expand();
     }
 
-    let state = JSON.parse(localStorage.getItem("khamidov_uc_state") || '{"balance":0,"orders":[],"deposits":[]}');
-    let activeTab = "uc";
-    let selectedItem = null;
-
-    const ucPackages = [
-      { id: "uc_60", title: "60 UC", price: 12000, icon: "🪙", tag: "PUBG" },
-      { id: "uc_120", title: "120 UC", price: 24000, icon: "🪙🪙", tag: "Mashhur", popular: true },
-      { id: "uc_180", title: "180 UC", price: 36000, icon: "🪙", tag: "PUBG" },
-      { id: "uc_240", title: "240 UC", price: 48000, icon: "🪙", tag: "PUBG" },
-      { id: "uc_325", title: "325 UC", price: 60000, icon: "💰", tag: "PUBG" },
-      { id: "uc_660", title: "660 UC", price: 120000, icon: "💰", tag: "PUBG" },
-      { id: "uc_1800", title: "1 800 UC", price: 300000, icon: "🧰", tag: "PUBG" },
-      { id: "uc_3850", title: "3 850 UC", price: 600000, icon: "🧰", tag: "PUBG" },
-      { id: "uc_8100", title: "8 100 UC", price: 1150000, icon: "🏆", tag: "PUBG", full: true }
+    const PACKAGES = [
+      { id: "uc_60", title: "60 UC", price: 12000 },
+      { id: "uc_120", title: "120 UC", price: 24000 },
+      { id: "uc_180", title: "180 UC", price: 36000 },
+      { id: "uc_325", title: "325 UC", price: 62000 },
+      { id: "uc_660", title: "660 UC", price: 120000 },
+      { id: "uc_1800", title: "1800 UC", price: 310000 },
+      { id: "uc_3850", title: "3850 UC", price: 600000 }
     ];
 
-    const packPackages = [
-      { id: "first_pack", title: "First Purchase Pack", price: 12200, icon: "🎁" },
-      { id: "prime_1", title: "Prime (1 oy)", price: 12200, icon: "👑" },
-      { id: "prime_6", title: "Prime (6 oy)", price: 73200, icon: "👑" },
-      { id: "prime_12", title: "Prime (12 oy)", price: 146400, icon: "👑" },
-      { id: "prime_plus_1", title: "Prime Plus (1 oy)", price: 121800, icon: "👑" },
-      { id: "prime_plus_6", title: "Prime Plus (6 oy)", price: 731300, icon: "👑" },
-      { id: "prime_plus_12", title: "Prime Plus (12 oy)", price: 1462600, icon: "👑" },
-      { id: "ep_50", title: "Elite Pass LV1-50", price: 72000, icon: "🎟️" },
-      { id: "ep_100", title: "Elite Pass LV1-100", price: 144000, icon: "🎟️" },
-      { id: "epp_100", title: "Elite Pass Plus LV1-100", price: 359900, icon: "🎟️" },
-      { id: "weekly_1", title: "Weekly Deal Pack 1", price: 12000, icon: "🎁" },
-      { id: "weekly_2", title: "Weekly Deal Pack 2", price: 36000, icon: "🎁" },
-      { id: "mythic_weekly", title: "Weekly Mythic Emblem Value Pack", price: 36000, icon: "💎" },
-      { id: "mythic_pack", title: "Mythic Emblem Pack", price: 60900, icon: "💎" }
-    ];
+    let selectedPack = PACKAGES[0];
+    let currentBalance = 0;
 
-    function fmt(n) { return Number(n || 0).toString().replace(/\B(?=(\d{3})+(?!\d))/g, " ") + " so'm"; }
-    function saveState() { localStorage.setItem("khamidov_uc_state", JSON.stringify(state)); }
+    function fmt(n) {
+      return Number(n || 0).toString().replace(/\B(?=(\d{3})+(?!\d))/g, " ") + " so'm";
+    }
+
     function toast(msg) {
       const el = document.getElementById("toast");
-      el.textContent = msg; el.style.display = "block";
-      setTimeout(() => el.style.display = "none", 2400);
+      el.textContent = msg;
+      el.style.display = "block";
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => {
+        el.style.display = "none";
+      }, 2600);
     }
 
     function getUserInfo() {
-      const u = tg?.initDataUnsafe?.user;
-      const userId = u?.id || 0;
-      const username = u?.username ? `@${u.username}` : (userId ? `ID:${userId}` : "guest");
+      const u = tg && tg.initDataUnsafe ? tg.initDataUnsafe.user : null;
+      const userId = u && u.id ? String(u.id) : "0";
+      const username = u && u.username ? "@" + u.username : (u && u.first_name ? u.first_name : "User");
       return { userId, username };
     }
 
-    async function syncBalance() {
-      const { userId } = getUserInfo();
-      if (!userId || !API_URL.startsWith("https://")) return;
-      try {
-        const res = await fetch(`${API_URL}/api/balance?user_id=${userId}`);
-        if (!res.ok) return;
-        const data = await res.json();
-        if (typeof data.balance === "number") {
-          state.balance = data.balance;
-          saveState();
-          updateBottomBar();
-        }
-      } catch (_) {}
+    function renderBalance() {
+      document.getElementById("balanceVal").textContent = fmt(currentBalance);
     }
 
-    function renderGrid(list, id) {
-      const el = document.getElementById(id);
-      el.innerHTML = "";
-      list.forEach(item => {
-        const d = document.createElement("div");
-        d.className = `card ${item.full ? "full-width" : ""} ${selectedItem?.id === item.id ? "selected" : ""}`;
-        d.onclick = () => { selectedItem = item; renderAll(); updateBottomBar(); };
-        d.innerHTML = `
-          <div class="card-check">✓</div>
-          ${item.tag ? `<span class="tag ${item.popular ? "popular" : ""}">${item.tag}</span>` : ""}
-          <div class="card-icon">${item.icon}</div>
-          <div><div class="card-title">${item.title}</div><div class="card-price">${fmt(item.price)}</div></div>
-        `;
-        el.appendChild(d);
+    function renderPackages() {
+      const grid = document.getElementById("packagesGrid");
+      grid.innerHTML = "";
+      PACKAGES.forEach((p) => {
+        const div = document.createElement("div");
+        div.className = "pack-card" + (selectedPack && selectedPack.id === p.id ? " selected" : "");
+        div.innerHTML = `<div class="pack-title">${p.title}</div><div class="pack-price">${fmt(p.price)}</div>`;
+        div.onclick = () => {
+          selectedPack = p;
+          renderPackages();
+          updateSelectedLabel();
+        };
+        grid.appendChild(div);
       });
-    }
-    function renderAll() { renderGrid(ucPackages, "ucGrid"); renderGrid(packPackages, "packsGrid"); renderHistory(); }
-
-    function switchTab(tab) {
-      activeTab = tab; selectedItem = null;
-      document.getElementById("tabUc").classList.toggle("active", tab === "uc");
-      document.getElementById("tabPacks").classList.toggle("active", tab === "packs");
-      document.getElementById("ucGrid").classList.toggle("hidden", tab !== "uc");
-      document.getElementById("packsGrid").classList.toggle("hidden", tab !== "packs");
-      renderAll(); updateBottomBar();
+      updateSelectedLabel();
     }
 
-    function updateBottomBar() {
-      document.getElementById("headerBalance").textContent = fmt(state.balance);
-      document.getElementById("bottomBalance").textContent = fmt(state.balance);
-      const btn = document.getElementById("actionBtn");
-      const miss = document.getElementById("missingText");
-      const packLbl = document.getElementById("packSelectedLabel");
-
-      if (activeTab === "uc") {
-        document.getElementById("ucMeta").classList.remove("hidden");
-        packLbl.classList.add("hidden");
-        btn.className = "btn-gold";
-        if (!selectedItem) {
-          miss.style.color = "#f87171"; miss.textContent = "Paket tanlanmagan";
-          btn.textContent = "Balansni to'ldirish";
-        } else if (state.balance < selectedItem.price) {
-          miss.style.color = "#f87171"; miss.textContent = "Yetmaydi: " + fmt(selectedItem.price - state.balance);
-          btn.textContent = "💳 Balansni to'ldirish";
-        } else {
-          miss.style.color = "#4ade80"; miss.textContent = "Tanlandi: " + selectedItem.title;
-          btn.textContent = "Buyurtma berish • " + fmt(selectedItem.price);
-        }
-      } else {
-        document.getElementById("ucMeta").classList.add("hidden");
-        packLbl.classList.remove("hidden");
-        btn.className = "btn-purple";
-        packLbl.textContent = selectedItem ? `${selectedItem.title} • ${fmt(selectedItem.price)}` : "Paket tanlanmagan";
-        btn.textContent = "Paket buyurtma berish";
-      }
-    }
-
-    async function handleMainAction() {
-      const pubgId = document.getElementById("pubgIdInput").value.trim();
-      if (!selectedItem) { openView("deposit"); return; }
-      if (state.balance < selectedItem.price) {
-        setAmount(selectedItem.price - state.balance);
-        openView("deposit");
-        showCardPayment();
+    function updateSelectedLabel() {
+      const el = document.getElementById("selectedPackInfo");
+      if (!selectedPack) {
+        el.textContent = "Paket tanlanmagan";
         return;
       }
-      if (!/^\d{6,14}$/.test(pubgId)) { toast("To'g'ri PUBG ID kiriting (6–14 raqam)"); return; }
+      el.textContent = `Tanlangan: ${selectedPack.title} — ${fmt(selectedPack.price)}`;
+    }
 
-      const { userId, username } = getUserInfo();
-      const order = {
-        action: "order", type: activeTab, item: selectedItem.title,
-        price: selectedItem.price, pubg_id: pubgId, user_id: userId, username,
-        date: new Date().toLocaleString()
-      };
+    function switchTab(tab) {
+      const isUc = tab === "uc";
+      document.getElementById("tabUc").classList.toggle("active", isUc);
+      document.getElementById("tabDeposit").classList.toggle("active", !isUc);
+      document.getElementById("sectionUc").classList.toggle("hidden", !isUc);
+      document.getElementById("sectionDeposit").classList.toggle("hidden", isUc);
+    }
 
-      if (userId && API_URL.startsWith("https://")) {
-        const res = await fetch(`${API_URL}/api/order`, {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify(order)
-        });
-        const data = await res.json().catch(() => ({}));
-        if (!res.ok || !data.ok) {
-          toast(data.error || "Buyurtmada xato");
-          return;
+    async function syncBalance(showToast = false) {
+      const { userId } = getUserInfo();
+      if (!userId || userId === "0") {
+        if (showToast) toast("Telegram ichida oching");
+        return;
+      }
+      try {
+        const res = await fetch(`${API_URL}/api/balance?user_id=${encodeURIComponent(userId)}`);
+        const data = await res.json();
+        if (res.ok && typeof data.balance === "number") {
+          currentBalance = data.balance;
+          renderBalance();
+          if (showToast) toast("Balans yangilandi");
         }
-        state.balance = data.balance;
-      } else {
-        state.balance -= selectedItem.price;
+      } catch (e) {
+        if (showToast) toast("Server bilan ulanib bo'lmadi");
+      }
+    }
+
+    async function submitDeposit() {
+      const { userId, username } = getUserInfo();
+      const amount = document.getElementById("depositAmount").value.trim();
+      const fileInput = document.getElementById("receiptFile");
+      const file = fileInput.files && fileInput.files[0];
+
+      if (!amount || Number(amount) < 1000) {
+        toast("Kamida 1 000 so'm kiriting");
+        return;
+      }
+      if (!file) {
+        toast("Chek rasmini tanlang");
+        return;
       }
 
-      state.orders.unshift(order);
-      saveState(); updateBottomBar(); renderHistory();
-      toast("Buyurtma yuborildi!");
-    }
-
-    function setAmount(v) { document.getElementById("depositAmount").value = v; updateDepositBtn(); }
-    function updateDepositBtn() {
-      const v = parseInt(document.getElementById("depositAmount").value || "0", 10);
-      document.getElementById("depositSubmitBtn").textContent = `Davom etish • ${fmt(v)} →`;
-    }
-    function showCardPayment() {
-      const v = parseInt(document.getElementById("depositAmount").value || "0", 10);
-      if (v < 10000) { toast("Minimal summa: 10 000 so'm"); return; }
-      document.getElementById("cardNumberDisplay").textContent = CARD_NUMBER;
-      document.getElementById("cardHolderDisplay").textContent = `${CARD_HOLDER} • Summa: ${fmt(v)}`;
-      document.getElementById("cardPaymentBox").classList.remove("hidden");
-    }
-    function copyCardNumber() {
-      navigator.clipboard?.writeText(CARD_NUMBER.replace(/\s+/g, ""));
-      toast("Karta raqami nusxalandi");
-    }
-
-    async function uploadReceipt() {
-      const fileInput = document.getElementById("receiptFile");
-      const amount = parseInt(document.getElementById("depositAmount").value || "0", 10);
-      const file = fileInput.files?.[0];
-      const { userId, username } = getUserInfo();
-
-      if (amount < 10000) { toast("Minimal summa: 10 000 so'm"); return; }
-      if (!file) { toast("Avval chek skrinshotini tanlang"); return; }
-      if (!API_URL.startsWith("https://")) { toast("API_URL manzilini kiriting"); return; }
-
-      const btn = document.getElementById("uploadBtn");
+      const btn = document.getElementById("depositBtn");
       btn.disabled = true;
       btn.textContent = "Yuborilmoqda...";
 
       try {
-        const form = new FormData();
-        form.append("photo", file);
-        form.append("amount", String(amount));
-        form.append("user_id", String(userId));
-        form.append("username", username);
+        const fd = new FormData();
+        fd.append("user_id", userId);
+        fd.append("username", username);
+        fd.append("amount", amount);
+        fd.append("photo", file);
 
-        const res = await fetch(`${API_URL}/api/deposit`, { method: "POST", body: form });
-        if (!res.ok) { toast("Serverga yuborishda xato"); return; }
-
-        state.deposits.unshift({ action: "deposit", amount, date: new Date().toLocaleString(), status: "Tekshirilmoqda" });
-        saveState(); renderHistory();
-        fileInput.value = "";
+        const res = await fetch(`${API_URL}/api/deposit`, {
+          method: "POST",
+          body: fd
+        });
+        const data = await res.json();
+        if (!res.ok || !data.ok) {
+          toast(data.error || "Chek yuborishda xato");
+          return;
+        }
         toast("Chek yuborildi! Admin tasdiqlashini kuting.");
-      } catch (_) {
+        document.getElementById("depositAmount").value = "";
+        fileInput.value = "";
+      } catch (e) {
         toast("Tarmoq xatosi");
       } finally {
         btn.disabled = false;
-        btn.textContent = "📤 Chekni yuborish";
+        btn.textContent = "Chekni yuborish";
       }
     }
 
-    function renderHistory() {
-      const depEl = document.getElementById("depositHistory");
-      depEl.innerHTML = state.deposits.length
-        ? state.deposits.map(d => `<div class="history-item"><b>${fmt(d.amount)}</b> — ${d.status}<br><span style="color:var(--muted); font-size:11px;">${d.date}</span></div>`).join("")
-        : `<div style="text-align:center; color:var(--muted); font-size:13px;">Hozircha to'ldirish yo'q</div>`;
+    async function submitOrder() {
+      const { userId, username } = getUserInfo();
+      const pubgId = document.getElementById("pubgIdInput").value.trim();
 
-      const ordEl = document.getElementById("ordersList");
-      ordEl.innerHTML = state.orders.length
-        ? state.orders.map(o => `<div class="history-item"><b>${o.item}</b> (${fmt(o.price)})<br>ID: <code>${o.pubg_id}</code> • <span style="color:var(--muted); font-size:11px;">${o.date}</span></div>`).join("")
-        : `<div style="text-align:center; color:var(--muted); font-size:13px;">Hozircha buyurtma yo'q</div>`;
+      if (!selectedPack) {
+        toast("UC paket tanlang");
+        return;
+      }
+      // Faqat xarid qilish vaqtida PUBG ID majburiy
+      if (!pubgId) {
+        toast("Xarid qilish uchun PUBG ID kiriting");
+        return;
+      }
+
+      const btn = document.getElementById("orderBtn");
+      btn.disabled = true;
+      btn.textContent = "Rasmiylashtirilmoqda...";
+
+      try {
+        const res = await fetch(`${API_URL}/api/order`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            user_id: userId,
+            username,
+            item: selectedPack.title,
+            pubg_id: pubgId,
+            price: selectedPack.price
+          })
+        });
+        const data = await res.json();
+        if (!res.ok || !data.ok) {
+          toast(data.error || "Buyurtma xatosi");
+          return;
+        }
+        if (typeof data.balance === "number") {
+          currentBalance = data.balance;
+          renderBalance();
+        }
+        toast("Buyurtma yuborildi!");
+        document.getElementById("pubgIdInput").value = "";
+      } catch (e) {
+        toast("Tarmoq xatosi");
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Sotib olish";
+      }
     }
 
-    function openView(v) {
-      document.getElementById("shopView").classList.toggle("hidden", v !== "shop");
-      document.getElementById("depositView").classList.toggle("hidden", v !== "deposit");
-      document.getElementById("ordersView").classList.toggle("hidden", v !== "orders");
-      document.getElementById("bottomBar").classList.toggle("hidden", v !== "shop");
-      if (v === "shop" || v === "deposit") syncBalance();
-    }
-    function toggleDrawer(o) {
-      document.getElementById("drawer").classList.toggle("open", o);
-      document.getElementById("drawerOverlay").classList.toggle("open", o);
-    }
-    function contactAdmin() {
-      const url = `https://t.me/${ADMIN_USERNAME}`;
-      if (tg && tg.openTelegramLink) tg.openTelegramLink(url); else window.open(url, "_blank");
-    }
-    function refreshApp() { toggleDrawer(false); syncBalance(); renderAll(); updateBottomBar(); toast("Yangilandi"); }
-    function clearHistory() {
-      state.orders = []; state.deposits = [];
-      saveState(); renderHistory(); toggleDrawer(false);
-      toast("Tarix tozalandi");
-    }
-    function tgClose() { if (tg) tg.close(); }
-
-    renderAll(); updateBottomBar(); updateDepositBtn(); syncBalance();
+    (function init() {
+      const { userId, username } = getUserInfo();
+      document.getElementById("userLabel").textContent = userId !== "0" ? `${username} (${userId})` : "Mehmon";
+      renderPackages();
+      renderBalance();
+      syncBalance(false);
+    })();
   </script>
 </body>
 </html>
