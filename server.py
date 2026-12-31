@@ -58,11 +58,6 @@ def set_balance(user_id: int | str, amount: int) -> int:
     return data["balances"][str(user_id)]
 
 
-def add_balance(user_id: int | str, delta: int) -> int:
-    current = get_balance(user_id)
-    return set_balance(user_id, current + int(delta))
-
-
 def fmt_sum(n: int) -> str:
     return f"{int(n):,}".replace(",", " ") + " so'm"
 
@@ -166,8 +161,12 @@ def api_order():
     pubg_id = (body.get("pubg_id") or "").strip()
     price = int(body.get("price", 0) or 0)
 
-    if not item or not pubg_id or price <= 0:
+    if not item or price <= 0:
         return jsonify({"ok": False, "error": "Ma'lumotlar to'liq emas"}), 400
+
+    # Faqat xarid qilish vaqtida PUBG ID majburiy
+    if not pubg_id:
+        return jsonify({"ok": False, "error": "Xarid qilish uchun PUBG ID kiriting"}), 400
 
     current = get_balance(user_id)
     if current < price:
@@ -176,14 +175,13 @@ def api_order():
     new_balance = set_balance(user_id, current - price)
 
     data = load_data()
-    order_rec = {
+    data["orders"].append({
         "user_id": user_id,
         "username": username,
         "item": item,
         "pubg_id": pubg_id,
         "price": price,
-    }
-    data["orders"].append(order_rec)
+    })
     save_data(data)
 
     user_label = username if username else f"ID:{user_id}"
@@ -205,7 +203,6 @@ def api_order():
 def webhook():
     update = request.get_json(silent=True) or {}
 
-    # 1. Oddiy xabarlar (/start, /id)
     message = update.get("message")
     if message:
         chat_id = message.get("chat", {}).get("id")
@@ -223,12 +220,10 @@ def webhook():
                 })
         return jsonify({"ok": True})
 
-    # 2. Inline tugmalar (Tasdiqlash / Rad etish)
     cb = update.get("callback_query")
     if cb:
         cb_id = cb.get("id")
-        from_user = cb.get("from", {})
-        from_id = int(from_user.get("id", 0) or 0)
+        from_id = int((cb.get("from") or {}).get("id", 0) or 0)
         data_str = (cb.get("data") or "").strip()
         msg = cb.get("message") or {}
         chat_id = msg.get("chat", {}).get("id")
@@ -277,8 +272,8 @@ def webhook():
             dep["status"] = "approved"
             store["balances"][target_user_id] = int(store["balances"].get(target_user_id, 0)) + amount
             save_data(store)
-
             new_bal = store["balances"][target_user_id]
+
             tg_api("answerCallbackQuery", {
                 "callback_query_id": cb_id,
                 "text": "Tasdiqlandi! Balans qo'shildi.",
