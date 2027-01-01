@@ -1,14 +1,16 @@
 import json
 import os
 import uuid
-from flask import Flask, jsonify, request
+from flask import Flask, jsonify, request, send_from_directory
 import requests
 
-app = Flask(__name__)
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+app = Flask(__name__, static_folder=BASE_DIR, static_url_path="")
 
 BOT_TOKEN = os.environ.get("BOT_TOKEN", "").strip()
 ADMIN_ID = int(os.environ.get("ADMIN_ID", "8578660120").strip() or "8578660120")
-DATA_FILE = os.environ.get("DATA_FILE", "data.json")
+DATA_FILE = os.environ.get("DATA_FILE", os.path.join(BASE_DIR, "data.json"))
+WEBAPP_URL = os.environ.get("WEBAPP_URL", "").strip()
 
 
 def tg_api(method: str, payload: dict | None = None, files: dict | None = None):
@@ -40,6 +42,9 @@ def load_data() -> dict:
 
 
 def save_data(data: dict) -> None:
+    parent = os.path.dirname(DATA_FILE)
+    if parent:
+        os.makedirs(parent, exist_ok=True)
     tmp = f"{DATA_FILE}.tmp"
     with open(tmp, "w", encoding="utf-8") as f:
         json.dump(data, f, ensure_ascii=False, indent=2)
@@ -72,6 +77,14 @@ def add_cors_headers(resp):
 
 @app.route("/", methods=["GET"])
 def index():
+    index_path = os.path.join(BASE_DIR, "index.html")
+    if os.path.exists(index_path):
+        return send_from_directory(BASE_DIR, "index.html")
+    return jsonify({"ok": True, "service": "KHAMIDOV UC backend"})
+
+
+@app.route("/health", methods=["GET"])
+def health():
     return jsonify({"ok": True, "service": "KHAMIDOV UC backend"})
 
 
@@ -114,7 +127,7 @@ def api_deposit():
     }
     save_data(data)
 
-    user_label = username if username else f"ID:{user_id}"
+    user_label = f"@{username}" if username and not username.startswith("@") else (username or f"ID:{user_id}")
     caption = (
         "💳 Yangi chek (KHAMIDOV UC)\n"
         f"User: {user_label} ({user_id})\n"
@@ -163,8 +176,6 @@ def api_order():
 
     if not item or price <= 0:
         return jsonify({"ok": False, "error": "Ma'lumotlar to'liq emas"}), 400
-
-    # Faqat xarid qilish vaqtida PUBG ID majburiy
     if not pubg_id:
         return jsonify({"ok": False, "error": "Xarid qilish uchun PUBG ID kiriting"}), 400
 
@@ -184,7 +195,7 @@ def api_order():
     })
     save_data(data)
 
-    user_label = username if username else f"ID:{user_id}"
+    user_label = f"@{username}" if username and not username.startswith("@") else (username or f"ID:{user_id}")
     tg_api("sendMessage", {
         "chat_id": ADMIN_ID,
         "text": (
@@ -209,10 +220,18 @@ def webhook():
         text = (message.get("text") or "").strip()
         if chat_id:
             if text.startswith("/start"):
-                tg_api("sendMessage", {
+                payload = {
                     "chat_id": chat_id,
                     "text": "KHAMIDOV UC botiga xush kelibsiz! Pastdagi tugma orqali do'konni oching.",
-                })
+                }
+                if WEBAPP_URL:
+                    payload["reply_markup"] = {
+                        "inline_keyboard": [[{
+                            "text": "💎 Do'konni ochish",
+                            "web_app": {"url": WEBAPP_URL},
+                        }]]
+                    }
+                tg_api("sendMessage", payload)
             elif text.startswith("/id"):
                 tg_api("sendMessage", {
                     "chat_id": chat_id,
