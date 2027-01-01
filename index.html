@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>KHAMIDOV DONAT BOT</title>
+  <title>KHAMIDOV UC BOT</title>
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
   <style>
     :root {
@@ -25,13 +25,15 @@
       background: radial-gradient(circle at 50% 0%, #26124d 0%, var(--bg) 55%);
       color: var(--text);
       min-height: 100vh;
-      padding-bottom: 36px;
+      padding-bottom: 165px;
     }
+    body.no-bottom-pad { padding-bottom: 36px; }
+
     .topbar {
       position: sticky; top: 0; z-index: 20;
       display: flex; align-items: center; justify-content: space-between;
       padding: 12px 14px;
-      background: rgba(11, 5, 23, 0.9);
+      background: rgba(11, 5, 23, 0.92);
       backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--border);
     }
@@ -57,18 +59,26 @@
       background: linear-gradient(135deg, #f472b6, #6366f1);
       display: grid; place-items: center; font-weight: 800; font-size: 13px;
     }
-    .container { max-width: 680px; margin: 0 auto; padding: 14px; }
 
-    /* Hero Carousel */
+    .container { max-width: 680px; margin: 0 auto; padding: 14px; }
+    .hidden { display: none !important; }
+
+    .subbar { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; }
+    .back-btn {
+      padding: 8px 14px; border-radius: 999px;
+      background: var(--surface); border: 1px solid var(--border);
+      color: var(--text); font-weight: 700; font-size: 13px; cursor: pointer;
+    }
+    .page-title { font-size: 17px; font-weight: 700; }
+
     .hero-card {
       background: var(--surface); border: 1px solid var(--border);
       border-radius: 20px; overflow: hidden;
     }
     .hero-banner {
-      padding: 22px 18px; min-height: 176px;
+      padding: 22px 18px; min-height: 172px;
       display: flex; flex-direction: column; justify-content: center;
       background: linear-gradient(120deg, #2b1a0c 0%, #170e2b 65%, #3b2408 100%);
-      position: relative;
     }
     .hero-banner.guarantee {
       background: linear-gradient(120deg, #0b3b2c 0%, #102a29 65%, #124836 100%);
@@ -94,7 +104,6 @@
     .dot { width: 8px; height: 8px; border-radius: 999px; background: rgba(255,255,255,0.25); border: 0; cursor: pointer; }
     .dot.active { width: 24px; background: var(--purple); }
 
-    /* Balance Banner */
     .bal-card {
       display: flex; align-items: center; justify-content: space-between; gap: 12px;
       background: var(--surface); border: 1px solid var(--border);
@@ -106,7 +115,6 @@
       color: #fff; font-weight: 800; font-size: 14px; cursor: pointer;
     }
 
-    /* Games */
     .sec-head { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; }
     .sec-head h2 { margin: 0; font-size: 18px; }
     .count-pill {
@@ -122,33 +130,106 @@
       width: 100%; border: 0; outline: 0; background: transparent;
       color: var(--text); font-size: 14px;
     }
-    .games-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .games-grid { display: grid; grid-template-columns: 1fr; gap: 12px; }
     .game-card {
       position: relative; border-radius: 18px; overflow: hidden;
-      border: 1px solid var(--border); background: var(--surface-2);
-      min-height: 158px; padding: 14px; cursor: pointer;
-      display: flex; flex-direction: column; justify-content: flex-end;
-      text-align: left;
+      border: 1px solid var(--border);
+      background: linear-gradient(135deg, #1d4ed8 0%, #3b0764 60%, #0f172a 100%);
+      min-height: 164px; padding: 16px; cursor: pointer;
+      display: flex; flex-direction: column; justify-content: flex-end; text-align: left;
     }
     .top-tag {
-      position: absolute; top: 10px; right: 10px;
+      position: absolute; top: 12px; right: 12px;
       background: var(--gold); color: #1c1200; font-weight: 900;
-      font-size: 11px; padding: 4px 8px; border-radius: 999px;
+      font-size: 11px; padding: 4px 10px; border-radius: 999px;
     }
-    .game-title { font-size: 18px; font-weight: 900; color: #fff; }
-    .game-sub { font-size: 12px; color: #e9d5ff; }
+    .game-title { font-size: 20px; font-weight: 900; color: #fff; }
+    .game-sub { font-size: 13px; color: #e9d5ff; }
 
-    /* Subbar & Deposit Card */
-    .subbar { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; }
-    .back-btn {
-      padding: 8px 14px; border-radius: 999px;
-      background: var(--surface); border: 1px solid var(--border);
-      color: var(--text); font-weight: 700; cursor: pointer;
+    .catalog-hero {
+      border-radius: 18px; padding: 18px; margin-bottom: 14px;
+      background: linear-gradient(125deg, #2a1854 0%, #14223d 65%, #1b1133 100%);
+      border: 1px solid var(--border);
     }
+    .catalog-hero h1 { margin: 8px 0 4px; font-size: 22px; }
+    .catalog-hero p { margin: 0; color: var(--muted); font-size: 13px; }
+    .tabs {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 8px;
+      background: var(--surface); padding: 5px; border-radius: 16px;
+      border: 1px solid var(--border); margin-bottom: 14px;
+    }
+    .tab {
+      padding: 11px 10px; border: 0; border-radius: 12px;
+      background: transparent; color: var(--muted);
+      font-weight: 700; font-size: 13px; cursor: pointer;
+    }
+    .tab.active {
+      background: linear-gradient(135deg, var(--purple-2), var(--purple));
+      color: #fff;
+    }
+    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .pkg-card {
+      position: relative; background: var(--surface);
+      border: 1px solid var(--border); border-radius: 16px;
+      padding: 14px; cursor: pointer; text-align: left;
+      transition: 0.15s ease; color: var(--text);
+    }
+    .pkg-card.wide { grid-column: 1 / -1; }
+    .pkg-card.selected {
+      border-color: var(--green);
+      box-shadow: 0 0 0 1px var(--green), 0 10px 24px rgba(34, 197, 94, 0.16);
+    }
+    .pkg-top { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 8px; }
+    .pkg-icon { font-size: 28px; }
+    .tag {
+      font-size: 10px; font-weight: 700; padding: 3px 8px;
+      border-radius: 999px; background: rgba(139, 92, 246, 0.22); color: #ddd6fe;
+    }
+    .tag.hot { background: rgba(59, 130, 246, 0.25); color: #93c5fd; }
+    .check {
+      position: absolute; top: 10px; left: 10px;
+      width: 22px; height: 22px; border-radius: 50%;
+      background: var(--green); color: #052e16;
+      display: none; place-items: center; font-weight: 900; font-size: 12px;
+    }
+    .pkg-card.selected .check { display: grid; }
+    .pkg-title { font-weight: 800; font-size: 16px; margin-bottom: 4px; }
+    .pkg-price { color: #d8b4fe; font-weight: 700; font-size: 13px; }
+    .section-card {
+      margin-top: 14px; background: var(--surface);
+      border: 1px solid var(--border); border-radius: 16px; padding: 14px;
+    }
+    .section-title { font-weight: 700; font-size: 15px; margin-bottom: 10px; }
+    .empty-box { text-align: center; color: var(--muted); padding: 16px 8px; font-size: 13px; }
+
+    .bottom-bar {
+      position: fixed; left: 0; right: 0; bottom: 0; z-index: 25;
+      background: rgba(18, 10, 34, 0.96); backdrop-filter: blur(14px);
+      border-top: 1px solid var(--border); padding: 12px 14px 16px;
+    }
+    .bottom-inner { max-width: 680px; margin: 0 auto; display: flex; flex-direction: column; gap: 8px; }
+    .id-row {
+      display: flex; align-items: center; gap: 8px;
+      background: var(--surface-2); border: 1px solid var(--border);
+      border-radius: 12px; padding: 9px 12px;
+    }
+    .id-row input {
+      width: 100%; border: 0; outline: 0; background: transparent;
+      color: var(--text); font-size: 14px; font-weight: 600;
+    }
+    .meta-row { display: flex; justify-content: space-between; font-size: 12px; color: var(--muted); }
+    .meta-row .warn { color: var(--gold); font-weight: 700; }
+    .cta-btn {
+      width: 100%; border: 0; border-radius: 14px; padding: 13px;
+      font-size: 15px; font-weight: 800; cursor: pointer;
+    }
+    .cta-gold { background: linear-gradient(135deg, #facc15, var(--gold)); color: #1b1200; }
+    .cta-purple { background: linear-gradient(135deg, var(--purple-2), var(--purple)); color: #fff; }
+
     .amount-bar {
       display: flex; align-items: center; justify-content: space-between;
       background: var(--surface); border: 1px solid var(--border);
-      border-radius: 16px; padding: 14px 16px; margin-bottom: 14px;
+      border-radius: 16px; padding: 14px 16px; margin-bottom: 14px; cursor: pointer;
     }
     .amount-bar strong { color: var(--gold); font-size: 20px; }
     .card-box {
@@ -195,7 +276,6 @@
       font-weight: 700; cursor: pointer;
     }
 
-    /* Drawer */
     .drawer-bg { position: fixed; inset: 0; background: rgba(0,0,0,0.65); z-index: 50; display: none; }
     .drawer-bg.open { display: flex; }
     .drawer {
@@ -208,18 +288,17 @@
       padding: 13px; margin-bottom: 10px; color: var(--text); text-align: left; cursor: pointer;
     }
     .menu-btn small { display: block; color: var(--muted); margin-top: 2px; }
-    .hidden { display: none; }
   </style>
 </head>
-<body>
+<body class="no-bottom-pad">
   <header class="topbar">
     <div class="top-left">
-      <button class="icon-btn" id="menuBtn">☰</button>
+      <button class="icon-btn" id="menuBtn" aria-label="Menyu">☰</button>
       <div class="gem">💎</div>
     </div>
     <div class="top-right">
-      <button class="bal-pill" id="topBalance" onclick="openDeposit()">0 so'm</button>
-      <div class="avatar" id="avatar">MA</div>
+      <button class="bal-pill" id="topBalance" onclick="openDeposit(10000)">0 so'm</button>
+      <div class="avatar" id="avatar">KH</div>
     </div>
   </header>
 
@@ -232,8 +311,8 @@
         </div>
         <button class="icon-btn" onclick="closeDrawer()">✕</button>
       </div>
-      <button class="menu-btn" onclick="showView('home');closeDrawer()"><div><strong>Buyurtmalarim</strong><small>Oxirgi buyurtmalar holati</small></div><span>›</span></button>
-      <button class="menu-btn" onclick="openDeposit();closeDrawer()"><div><strong>Hisobni to'ldirish</strong><small>Admin orqali</small></div><span>›</span></button>
+      <button class="menu-btn" onclick="showView('catalog');closeDrawer()"><div><strong>Buyurtmalarim</strong><small>Oxirgi buyurtmalar holati</small></div><span>›</span></button>
+      <button class="menu-btn" onclick="openDeposit(10000);closeDrawer()"><div><strong>Hisobni to'ldirish</strong><small>Chek orqali admin tasdig'i</small></div><span>›</span></button>
       <button class="menu-btn" onclick="openAdmin()"><div><strong>Yordam 24/7</strong><small>Admin bilan bog'lanish</small></div><span>›</span></button>
       <button class="menu-btn" onclick="syncBalance();closeDrawer()"><div><strong>Yangilash</strong><small>Balans va narxlarni yangilash</small></div><span>›</span></button>
       <div class="menu-btn" style="cursor:default;"><div><strong>Tezkor yetkazish</strong><small>Odatda 1–15 daqiqa. Tushmasa, pul qaytadi</small></div><span>⚡</span></div>
@@ -251,7 +330,7 @@
         <h1 id="heroTitle">PUBG Mobile UC</h1>
         <p id="heroSub">ID orqali 1–5 daqiqada avtomatik tushadi</p>
       </div>
-      <div class="hero-strip" onclick="openDeposit()">
+      <div class="hero-strip" onclick="showView('catalog')">
         <div class="hero-strip-left">
           <div class="strip-icon" id="stripIcon">🔊</div>
           <div>
@@ -265,7 +344,6 @@
     <div class="dots">
       <button class="dot active" id="dot0" onclick="setSlide(0)"></button>
       <button class="dot" id="dot1" onclick="setSlide(1)"></button>
-      <button class="dot" id="dot2" onclick="setSlide(2)"></button>
     </div>
 
     <div class="bal-card">
@@ -276,18 +354,44 @@
           <div style="font-size:19px;font-weight:900;" id="homeBalance">0 so'm</div>
         </div>
       </div>
-      <button class="btn-purple" onclick="openDeposit()">+ Hisobni to'ldirish</button>
+      <button class="btn-purple" onclick="openDeposit(10000)">+ Hisobni to'ldirish</button>
     </div>
 
     <div class="sec-head">
       <h2>O'yinlar</h2>
-      <span class="count-pill" id="gamesCount">22</span>
+      <span class="count-pill">1</span>
     </div>
     <div class="search-box">
       <span>◎</span>
       <input id="searchInput" type="text" placeholder="O'yin qidirish..." oninput="renderGames()" />
     </div>
     <div class="games-grid" id="gamesGrid"></div>
+  </main>
+
+  <!-- CATALOG -->
+  <main class="container hidden" id="catalogView">
+    <div class="subbar">
+      <button class="back-btn" onclick="showView('home')">‹ Back</button>
+      <div class="page-title">UC paketini tanlang</div>
+    </div>
+
+    <section class="catalog-hero">
+      <span class="badge live">● AVTOMATIK</span>
+      <h1>PUBG Mobile UC</h1>
+      <p>ID orqali 1–5 daqiqada tushadi</p>
+    </section>
+
+    <div class="tabs">
+      <button class="tab active" id="tabUc" onclick="setTab('uc')">🪙 UC</button>
+      <button class="tab" id="tabPacks" onclick="setTab('packs')">👑 Prime va paketlar</button>
+    </div>
+
+    <section class="grid" id="itemsGrid"></section>
+
+    <section class="section-card" id="ordersSection">
+      <div class="section-title">Oxirgi buyurtmalar</div>
+      <div class="empty-box" id="ordersList">Hozircha buyurtma yo'q</div>
+    </section>
   </main>
 
   <!-- DEPOSIT -->
@@ -305,7 +409,7 @@
     <div class="card-box">
       <div class="card-top">
         <span class="card-pill">💳 SHU KARTAGA O'TKAZING</span>
-        <span style="font-weight:700;opacity:0.9;" id="invoiceCode">#105</span>
+        <span style="font-weight:700;opacity:0.9;">#105</span>
       </div>
       <div class="card-num" id="cardNumber">9860 3501 6822 7964</div>
       <div class="card-owner">YAKHYOKHON KHAMIDJONOV</div>
@@ -331,66 +435,240 @@
     <button class="cancel-link" onclick="showView('home')">Bekor qilish</button>
   </main>
 
+  <footer class="bottom-bar hidden" id="bottomBar">
+    <div class="bottom-inner">
+      <div class="id-row">
+        <span>🪪</span>
+        <input id="pubgIdInput" type="text" inputmode="numeric" value="5123456789" placeholder="PUBG ID kiriting" />
+      </div>
+      <div class="meta-row" id="ucMeta">
+        <span id="balanceText">Balans: 0 so'm</span>
+        <span class="warn" id="missingText">Yetmaydi: 60 000 so'm</span>
+      </div>
+      <div class="meta-row hidden" id="packMeta">
+        <span id="selectedPackText">Paket tanlanmagan</span>
+      </div>
+      <button class="cta-btn cta-gold" id="primaryActionBtn" onclick="handlePrimaryAction()">
+        💳 Balansni to'ldirish
+      </button>
+    </div>
+  </footer>
+
   <script>
-    const API_BASE = window.location.origin; // Render backend bilan birga ishlaganda
+    const API_BASE = window.location.origin;
     const ADMIN_USERNAME = "xonmillioner";
+
     const tg = window.Telegram && window.Telegram.WebApp;
     if (tg) { tg.ready(); tg.expand(); }
 
-    const user = (tg && tg.initDataUnsafe && tg.initDataUnsafe.user) || { id: 0, first_name: "MA", username: "" };
+    const user = (tg && tg.initDataUnsafe && tg.initDataUnsafe.user) || { id: 0, first_name: "K", username: "" };
     const userId = String(user.id || 0);
+
     let balance = 0;
     let depositAmount = 10000;
-    let slideIdx = 0;
+    let activeTab = "uc";
+    let selectedItem = null;
+    const orders = [];
 
     const SLIDES = [
       { cls: "hero-banner", badges: '<span class="badge live">● ONLINE</span><span class="badge">KHAMIDOV DONAT</span>', title: "PUBG Mobile UC", sub: "ID orqali 1–5 daqiqada avtomatik tushadi", icon: "🔊", stripTitle: "🔥 XUSH KELIBSIZ! PUBG UC", stripSub: "ID orqali 1–5 daqiqada avtomatik tushadi" },
-      { cls: "hero-banner guarantee", badges: '<span class="badge live">● KAFOLAT</span>', title: "Tushmasa — pul qaytadi", sub: "Hisobni to'ldirish — admin orqali", icon: "📥", stripTitle: "🛡️ Kafolat: tushmasa pul qay...", stripSub: "Hisobni to'ldirish — admin orqali" },
-      { cls: "hero-banner", badges: '<span class="badge live">● 24/7</span><span class="badge">TEZKOR</span>', title: "Telegram Stars & UC", sub: "Tezkor yetkazish va xavfsiz to'lov", icon: "⚡", stripTitle: "⭐ Stars va paketlar", stripSub: "1–15 daqiqada rasmiy yetkazish" }
+      { cls: "hero-banner guarantee", badges: '<span class="badge live">● KAFOLAT</span>', title: "Tushmasa — pul qaytadi", sub: "Hisobni to'ldirish — admin orqali", icon: "📥", stripTitle: "🛡️ Kafolat: tushmasa pul qay...", stripSub: "Hisobni to'ldirish — admin orqali" }
     ];
 
-    const GAMES = [
-      { name: "PUBG MOBILE", sub: "UC & Prime", top: true, bg: "linear-gradient(160deg,#1d4ed8,#0f172a)" },
-      { name: "Telegram Stars", sub: "Tezkor", top: true, bg: "linear-gradient(160deg,#f59e0b,#78350f)" },
-      { name: "Mobile Legends", sub: "Diamonds", top: false, bg: "linear-gradient(160deg,#7c3aed,#1e1b4b)" },
-      { name: "Free Fire", sub: "Diamonds", top: false, bg: "linear-gradient(160deg,#ea580c,#431407)" }
+    const UC_ITEMS = [
+      { id: "uc-60", title: "60 UC", price: 12000, icon: "🪙", tag: "PUBG", cls: "" },
+      { id: "uc-120", title: "120 UC", price: 24000, icon: "🪙", tag: "Mashhur", cls: "hot" },
+      { id: "uc-180", title: "180 UC", price: 36000, icon: "🪙", tag: "PUBG", cls: "" },
+      { id: "uc-240", title: "240 UC", price: 48000, icon: "🪙", tag: "PUBG", cls: "" },
+      { id: "uc-325", title: "325 UC", price: 60000, icon: "🪙", tag: "PUBG", cls: "" },
+      { id: "uc-660", title: "660 UC", price: 120000, icon: "🪙", tag: "PUBG", cls: "" },
+      { id: "uc-1800", title: "1 800 UC", price: 300000, icon: "🧰", tag: "PUBG", cls: "" },
+      { id: "uc-3850", title: "3 850 UC", price: 600000, icon: "🧰", tag: "PUBG", cls: "" },
+      { id: "uc-8100", title: "8 100 UC", price: 1150000, icon: "💰", tag: "PUBG", cls: "wide" }
+    ];
+
+    const PACK_ITEMS = [
+      { id: "first-pack", title: "First Purchase Pack", price: 12300, icon: "🎁" },
+      { id: "prime-1", title: "Prime (1 oy)", price: 12300, icon: "👑" },
+      { id: "prime-6", title: "Prime (6 oy)", price: 73800, icon: "👑" },
+      { id: "prime-12", title: "Prime (12 oy)", price: 147600, icon: "👑" },
+      { id: "prime-plus-1", title: "Prime Plus (1 oy)", price: 122800, icon: "👑" },
+      { id: "prime-plus-6", title: "Prime Plus (6 oy)", price: 737100, icon: "👑" },
+      { id: "prime-plus-12", title: "Prime Plus (12 oy)", price: 1474000, icon: "👑" },
+      { id: "ep-1-50", title: "Elite Pass LV1-50", price: 72500, icon: "🎟️" },
+      { id: "ep-1-100", title: "Elite Pass LV1-100", price: 144900, icon: "🎟️" },
+      { id: "ep-plus-1-100", title: "Elite Pass Plus LV1-100", price: 362300, icon: "🎟️" },
+      { id: "weekly-1", title: "Weekly Deal Pack 1", price: 12100, icon: "🎀" },
+      { id: "weekly-2", title: "Weekly Deal Pack 2", price: 36300, icon: "🎀" },
+      { id: "mythic-val", title: "Weekly Mythic Emblem Value Pack", price: 36300, icon: "💎" },
+      { id: "mythic-pack", title: "Mythic Emblem Pack", price: 61400, icon: "💎" },
+      { id: "firearm-pack", title: "Upgradable Firearm Materials Pack", price: 36900, icon: "🎁", cls: "wide" }
     ];
 
     const fmt = (n) => Number(n || 0).toString().replace(/\B(?=(\d{3})+(?!\d))/g, " ") + " so'm";
 
+    function showView(v) {
+      document.getElementById("homeView").classList.toggle("hidden", v !== "home");
+      document.getElementById("catalogView").classList.toggle("hidden", v !== "catalog");
+      document.getElementById("depositView").classList.toggle("hidden", v !== "deposit");
+      document.getElementById("bottomBar").classList.toggle("hidden", v !== "catalog");
+      document.body.classList.toggle("no-bottom-pad", v !== "catalog");
+      if (v === "catalog") renderItems();
+    }
+
     function setSlide(i) {
-      slideIdx = i;
       const s = SLIDES[i];
-      const banner = document.getElementById("heroBanner");
-      banner.className = s.cls;
+      document.getElementById("heroBanner").className = s.cls;
       document.getElementById("heroBadges").innerHTML = s.badges;
       document.getElementById("heroTitle").textContent = s.title;
       document.getElementById("heroSub").textContent = s.sub;
       document.getElementById("stripIcon").textContent = s.icon;
       document.getElementById("stripTitle").textContent = s.stripTitle;
       document.getElementById("stripSub").textContent = s.stripSub;
-      [0, 1, 2].forEach((d) => document.getElementById("dot" + d).classList.toggle("active", d === i));
+      [0, 1].forEach((d) => document.getElementById("dot" + d).classList.toggle("active", d === i));
     }
 
     function renderGames() {
       const q = (document.getElementById("searchInput").value || "").trim().toLowerCase();
-      const list = GAMES.filter((g) => g.name.toLowerCase().includes(q) || g.sub.toLowerCase().includes(q));
-      document.getElementById("gamesGrid").innerHTML = list.map((g) => `
-        <button class="game-card" style="background:${g.bg}" onclick="openDeposit()">
-          ${g.top ? '<span class="top-tag">🔥 TOP</span>' : ""}
-          <div class="game-title">${g.name}</div>
-          <div class="game-sub">${g.sub}</div>
+      const show = !q || "pubg mobile".includes(q) || "uc".includes(q) || "prime".includes(q);
+      document.getElementById("gamesGrid").innerHTML = show ? `
+        <button class="game-card" onclick="showView('catalog')">
+          <span class="top-tag">🔥 TOP</span>
+          <div class="game-title">PUBG MOBILE</div>
+          <div class="game-sub">UC & Prime paketlar</div>
         </button>
+      ` : '<div class="empty-box">Mos o\'yin topilmadi</div>';
+    }
+
+    function setTab(tab) {
+      activeTab = tab;
+      document.getElementById("tabUc").classList.toggle("active", tab === "uc");
+      document.getElementById("tabPacks").classList.toggle("active", tab === "packs");
+      renderItems();
+    }
+
+    function renderItems() {
+      const list = activeTab === "uc" ? UC_ITEMS : PACK_ITEMS;
+      if (!selectedItem || !list.some((x) => x.id === selectedItem.id)) {
+        selectedItem = activeTab === "uc" ? UC_ITEMS[4] : null;
+      }
+      document.getElementById("itemsGrid").innerHTML = list.map((item) => {
+        const active = selectedItem && selectedItem.id === item.id;
+        return `
+          <button class="pkg-card ${item.cls || ""} ${active ? "selected" : ""}" onclick="selectItem('${item.id}')">
+            <div class="check">✓</div>
+            <div class="pkg-top">
+              <span class="pkg-icon">${item.icon}</span>
+              ${item.tag ? `<span class="tag ${item.cls === "hot" ? "hot" : ""}">${item.tag}</span>` : ""}
+            </div>
+            <div class="pkg-title">${item.title}</div>
+            <div class="pkg-price">${fmt(item.price)}</div>
+          </button>
+        `;
+      }).join("");
+      updateBottomBar();
+    }
+
+    function selectItem(id) {
+      const list = activeTab === "uc" ? UC_ITEMS : PACK_ITEMS;
+      selectedItem = list.find((x) => x.id === id) || null;
+      renderItems();
+    }
+
+    function updateBalanceUI() {
+      document.getElementById("topBalance").textContent = fmt(balance);
+      document.getElementById("homeBalance").textContent = fmt(balance);
+      document.getElementById("balanceText").textContent = `Balans: ${fmt(balance)}`;
+    }
+
+    function updateBottomBar() {
+      updateBalanceUI();
+      const ucMeta = document.getElementById("ucMeta");
+      const packMeta = document.getElementById("packMeta");
+      const btn = document.getElementById("primaryActionBtn");
+
+      if (activeTab === "uc") {
+        ucMeta.classList.remove("hidden");
+        packMeta.classList.add("hidden");
+        const price = selectedItem ? selectedItem.price : 0;
+        const diff = Math.max(0, price - balance);
+        const missEl = document.getElementById("missingText");
+        if (diff > 0) {
+          missEl.textContent = `Yetmaydi: ${fmt(diff)}`;
+          btn.className = "cta-btn cta-gold";
+          btn.textContent = "💳 Balansni to'ldirish";
+        } else {
+          missEl.textContent = "Balans yetarli";
+          btn.className = "cta-btn cta-purple";
+          btn.textContent = `${selectedItem.title} sotib olish`;
+        }
+      } else {
+        ucMeta.classList.add("hidden");
+        packMeta.classList.remove("hidden");
+        document.getElementById("selectedPackText").textContent = selectedItem
+          ? `Tanlangan: ${selectedItem.title} (${fmt(selectedItem.price)})`
+          : "Paket tanlanmagan";
+        btn.className = "cta-btn cta-purple";
+        btn.textContent = "Paket buyurtma berish";
+      }
+    }
+
+    async function handlePrimaryAction() {
+      if (!selectedItem) return alert("Avval paket tanlang!");
+      if (balance < selectedItem.price) {
+        openDeposit(selectedItem.price - balance);
+        return;
+      }
+      const pubgId = document.getElementById("pubgIdInput").value.trim();
+      if (!pubgId) return alert("Xarid qilish uchun PUBG ID kiriting!");
+
+      const btn = document.getElementById("primaryActionBtn");
+      btn.disabled = true;
+      btn.textContent = "Yuborilmoqda...";
+
+      try {
+        const res = await fetch(`${API_BASE}/api/order`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            user_id: userId,
+            username: user.username || "",
+            item: selectedItem.title,
+            pubg_id: pubgId,
+            price: selectedItem.price
+          })
+        });
+        const data = await res.json();
+        if (!data.ok) throw new Error(data.error || "Buyurtma xatosi");
+
+        balance = Number(data.balance ?? (balance - selectedItem.price));
+        orders.unshift({ title: selectedItem.title, id: pubgId, price: selectedItem.price, status: "Kutilmoqda" });
+        renderOrders();
+        updateBottomBar();
+        alert(`✅ ${selectedItem.title} buyurtmasi qabul qilindi!`);
+      } catch (e) {
+        alert("Xatolik: " + e.message);
+      } finally {
+        btn.disabled = false;
+        updateBottomBar();
+      }
+    }
+
+    function renderOrders() {
+      const el = document.getElementById("ordersList");
+      if (!orders.length) return;
+      el.innerHTML = orders.map((o) => `
+        <div style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--border);">
+          <div><strong>${o.title}</strong><div style="font-size:12px;color:var(--muted);">ID: ${o.id}</div></div>
+          <div style="text-align:right;"><div>${fmt(o.price)}</div><small style="color:#fbbf24;">${o.status}</small></div>
+        </div>
       `).join("");
     }
 
-    function showView(v) {
-      document.getElementById("homeView").classList.toggle("hidden", v !== "home");
-      document.getElementById("depositView").classList.toggle("hidden", v !== "deposit");
-    }
-
-    function openDeposit() {
-      syncDepositLabels();
+    function openDeposit(amount) {
+      depositAmount = Math.max(1000, Number(amount || 10000));
+      document.getElementById("depositAmountLabel").textContent = fmt(depositAmount) + " ✏️";
+      document.getElementById("stepAmount").textContent = fmt(depositAmount);
       showView("deposit");
     }
 
@@ -398,15 +676,7 @@
       const raw = prompt("To'lov summasini kiriting (so'm):", String(depositAmount));
       if (!raw) return;
       const num = parseInt(raw.replace(/\D/g, ""), 10);
-      if (num >= 1000) {
-        depositAmount = num;
-        syncDepositLabels();
-      }
-    }
-
-    function syncDepositLabels() {
-      document.getElementById("depositAmountLabel").textContent = fmt(depositAmount) + " ✏️";
-      document.getElementById("stepAmount").textContent = fmt(depositAmount);
+      if (num >= 1000) openDeposit(num);
     }
 
     function copyCard() {
@@ -459,12 +729,11 @@
         const data = await res.json();
         if (data.ok) balance = Number(data.balance || 0);
       } catch (_) {}
-      document.getElementById("topBalance").textContent = fmt(balance);
-      document.getElementById("homeBalance").textContent = fmt(balance);
+      updateBalanceUI();
     }
 
     function openAdmin() {
-      const url = `https://t.me/${xonmillioner}`;
+      const url = `https://t.me/${ADMIN_USERNAME}`;
       if (tg?.openTelegramLink) tg.openTelegramLink(url);
       else window.open(url, "_blank");
     }
